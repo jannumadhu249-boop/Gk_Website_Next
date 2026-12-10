@@ -44,10 +44,11 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY >= 50);
+      setScrolled(window.scrollY >= 30);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -61,7 +62,7 @@ function Navbar() {
 
   return (
     <>
-      <motion.header
+      {/* <motion.header
         className="modern-navbar"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -70,15 +71,32 @@ function Navbar() {
           position: 'sticky',
           top: 0,
           zIndex: zIndex.sticky,
-          backgroundColor: scrolled ? 'rgba(11, 21, 48, 0.95)' : 'transparent',
+          backgroundColor: scrolled ? 'rgba(11, 21, 48, 0.95)' : '#0b1530',
           backdropFilter: scrolled ? 'blur(10px)' : 'none',
           boxShadow: scrolled ? '0 4px 20px rgba(0, 0, 0, 0.3)' : 'none',
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
           borderBottom: scrolled ? '1px solid rgba(255, 194, 14, 0.1)' : 'none',
         }}
+      > */}
+      <motion.header
+        className="modern-navbar"
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+        style={{
+          position: 'sticky',
+          top: 0,
+          left: 0,
+          width: '100%',
+          zIndex: 1100,
+          backgroundColor: '#0b1530',
+          boxShadow: '0 2px 12px rgba(0, 0, 0, 0.15)',
+          transition: 'all 0.3s ease',
+          borderBottom: '1px solid rgba(255, 194, 14, 0.08)',
+        }}
       >
-        <div className="container">
-          <nav
+        <div className="container-fluid">
+          {/* <nav
             className="navbar-modern"
             style={{
               display: 'flex',
@@ -88,6 +106,32 @@ function Navbar() {
               gap: spacing[3],
               transition: 'padding 0.3s ease',
             }}
+          > */}
+          <nav
+            className="navbar w-100"
+            // style={{
+            //   backgroundColor: scrolled
+            //     ? 'rgba(11, 21, 48, 0.95)'
+            //     : '#0e1935',
+            //   backdropFilter: scrolled ? 'blur(12px)' : 'none',
+            //   WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
+            //   transition: 'background-color 0.3s ease, backdrop-filter 0.3s ease',
+            //   boxShadow: scrolled
+            //     ? '0 4px 20px rgba(0,0,0,0.15)'
+            //     : 'none',
+            //   zIndex: 1050,
+            // }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+              minHeight: '68px',
+              padding: '8px 0',
+              gap: '20px',
+              backgroundColor: 'transparent',
+              position: 'relative',
+            }}
           >
             {/* Logo */}
             <Link
@@ -96,7 +140,7 @@ function Navbar() {
                 zIndex: zIndex.sticky + 1,
                 flexShrink: 0,
                 backgroundColor: '#ffffff',
-                padding: '4px 10px',
+                padding: '6px 12px',
                 borderRadius: borderRadius.md,
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -110,8 +154,8 @@ function Navbar() {
                 className="img-fluid logo"
                 src="/assets/images/logo/gk_logo.png"
                 alt="GK Cabs Logo"
-                style={{ 
-                  height: scrolled ? '28px' : '32px', 
+                style={{
+                  height: '34px',
                   width: 'auto',
                   transition: 'height 0.3s ease',
                   display: 'block',
@@ -148,7 +192,7 @@ function Navbar() {
                   { path: '/safety', label: 'Safety' },
                   { path: '/media', label: 'Media' },
                 ].map((item) => (
-                  <motion.li 
+                  <motion.li
                     key={item.path}
                     whileHover={{ y: -2 }}
                     transition={{ duration: 0.2 }}
@@ -372,10 +416,10 @@ function Navbar() {
             >
               <div style={{ padding: spacing[6] }}>
                 {/* Header with Logo and Close */}
-                <div 
-                  style={{ 
-                    display: 'flex', 
-                    justifyContent: 'space-between', 
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
                     marginBottom: spacing[8],
                     paddingBottom: spacing[4],
@@ -426,8 +470,8 @@ function Navbar() {
                     { path: '/safety', label: 'Safety' },
                     { path: '/media', label: 'Media' },
                   ].map((item) => (
-                    <motion.li 
-                      key={item.path} 
+                    <motion.li
+                      key={item.path}
                       variants={staggerItem}
                       whileHover={{ x: 8 }}
                       transition={{ duration: 0.2 }}
@@ -504,7 +548,7 @@ function Navbar() {
       <style>{`
         header.modern-navbar,
         header.modern-navbar.sticky {
-          background-color: ${scrolled ? 'rgba(11, 21, 48, 0.95)' : 'transparent'} !important;
+          background-color: #0b1530 !important;
         }
 
         header.modern-navbar.sticky::after {

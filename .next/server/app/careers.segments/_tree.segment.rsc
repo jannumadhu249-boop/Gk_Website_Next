@@ -1,4 +1,4 @@
-:HL["/_next/static/css/868292882b00e650.css","style"]
+:HL["/_next/static/css/c92eefb3a1f728cb.css","style"]
 :HL["/_next/static/css/9c30eace399ae949.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap","style"]
 :HL["/assets/css/iconsax.css","style",{"type":"text/css"}]
@@ -8,4 +8,4 @@
 :HL["/assets/css/style.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"careers","h":96,"c":"$Q2"}]]
-0:{"b":"hQkcg-GVOOQPijuSweJHD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xV0g090HZOFqFCncXe2qu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

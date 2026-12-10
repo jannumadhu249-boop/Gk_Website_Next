@@ -515,3 +515,17 @@ code {
     padding-bottom: 170px !important;
   }
 }
+
+.application-showcase-track {
+  position: relative;
+  height: 200vh;
+}
+
+.application-showcase {
+  position: sticky !important;
+  top: 0;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+}

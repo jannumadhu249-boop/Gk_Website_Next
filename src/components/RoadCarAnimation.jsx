@@ -181,31 +181,35 @@ export function HeroRoadAnimation() {
  * Curved dotted road + traveling YellowCabSvg for Application Showcase Section
  * progress: accepts Framer Motion scroll progress (0..1) or percentage (0..100)
  */
+
 export function CurvedRoadAnimation({ progress = 0 }) {
-  // Handle both MotionValue (scroll progress 0-1) and regular number (0-100)
-  const normalizedProgress = typeof progress === 'object' && progress.get
-    ? progress.get()
-    : Math.max(0, Math.min(1, progress / 100));
+  const normalizedProgress = Math.max(
+    0,
+    Math.min(1, Number(progress) / 100)
+  );
 
   const t = normalizedProgress;
+
   const leftPercent = 4 + t * 82;
   const topPx = 56 - Math.sin(t * Math.PI * 1.5) * 22 - t * 18;
   const rotateDeg = -6 + Math.cos(t * Math.PI * 1.5) * 8;
 
   return (
     <div
-      className="position-absolute w-100 overflow-hidden"
+      className="w-100 overflow-hidden"
       style={{
         height: '35vh',
         minHeight: '200px',
         maxHeight: '350px',
-        bottom: 0,
-        left: 0,
-        right: 0,
+        // bottom: 0,
+        // left: 0,
+        // right: 0,
+        // zIndex: 1,
+        pointerEvents: 'none',
+        position: 'relative',
       }}
       aria-hidden="true"
     >
-      {/* Curved road positioned at 50% of section */}
       <div
         style={{
           position: 'absolute',
@@ -226,7 +230,6 @@ export function CurvedRoadAnimation({ progress = 0 }) {
             display: 'block',
           }}
         >
-          {/* Road background */}
           <path
             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
             fill="none"
@@ -235,7 +238,6 @@ export function CurvedRoadAnimation({ progress = 0 }) {
             strokeLinecap="round"
           />
 
-          {/* Yellow road marking */}
           <path
             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
             fill="none"
@@ -246,7 +248,6 @@ export function CurvedRoadAnimation({ progress = 0 }) {
           />
         </svg>
 
-        {/* Traveling cab */}
         <motion.div
           style={{
             position: 'absolute',
@@ -262,9 +263,8 @@ export function CurvedRoadAnimation({ progress = 0 }) {
             rotate: rotateDeg,
           }}
           transition={{
-            type: 'spring',
-            stiffness: 120,
-            damping: 20,
+            duration: 0.12,
+            ease: 'linear',
           }}
         >
           <div
@@ -272,17 +272,20 @@ export function CurvedRoadAnimation({ progress = 0 }) {
               width: '72px',
               height: '5px',
               borderRadius: '999px',
-              background: 'linear-gradient(90deg, transparent 0%, #FFD700 100%)',
+              background:
+                'linear-gradient(90deg, transparent 0%, #FFD700 100%)',
               marginRight: '-8px',
               marginTop: '14px',
             }}
           />
+
           <YellowCabSvg width={88} height={41} />
         </motion.div>
       </div>
     </div>
   );
 }
+
 
 /**
  * Bottom road strip for Why Choose Us cards — YellowCabSvg travels left-to-right on card hover

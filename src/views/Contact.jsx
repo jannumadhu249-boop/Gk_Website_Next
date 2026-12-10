@@ -211,177 +211,399 @@ function Contact() {
         </div>
       </section>
 
-      {/* Contact Info Cards */}
+      {/* Contact Info Cards - Redesigned */}
       <section className="py-5">
-        <div className="container">
+        <div className="container" style={{ maxWidth: '820px' }}>
           <motion.div
-            className="row g-4 justify-content-center"
+            className="row g-4"
             variants={staggerContainer}
             initial="initial"
             animate="animate"
           >
+            {/* Address Card */}
             {contactData?.addressLineOne && (
-              <motion.div className="col-lg-3 col-md-6" variants={staggerItem}>
+              <motion.div className="col-lg-6 col-md-12" variants={staggerItem}>
                 <motion.div
-                  className="h-100 p-4 position-relative"
+                  className="h-100 p-4 position-relative d-flex flex-column"
                   style={{
                     backgroundColor: '#ffffff',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid #e2e8f0',
-                    boxShadow: shadows.md,
+                    borderRadius: '22px',
+                    border: '1px solid #e6e9f2',
+                    boxShadow: '0 10px 30px rgba(22, 41, 107, 0.08)',
                     overflow: 'hidden',
                   }}
-                  whileHover={{ y: -6, borderColor: colors.accent.gold, boxShadow: shadows.xl }}
+                  whileHover={{ 
+                    y: -4, 
+                    boxShadow: '0 16px 38px rgba(22, 41, 107, 0.16)',
+                    transition: { duration: 0.25 }
+                  }}
                 >
+                  {/* Top gradient bar */}
                   <div
                     style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: borderRadius.xl,
-                      backgroundColor: '#1e3a6e',
-                      color: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '1rem',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: '5px',
+                      background: 'linear-gradient(90deg, #16296b, #e3c629)',
                     }}
-                  >
-                    <Icon name="location" size={24} color={colors.accent.gold} />
+                  />
+                  
+                  {/* Background decorative circle */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: '-60px',
+                      top: '-60px',
+                      width: '170px',
+                      height: '170px',
+                      borderRadius: '50%',
+                      background: '#fbf5d3',
+                      opacity: 0.8,
+                      zIndex: 0,
+                    }}
+                  />
+
+                  {/* Content */}
+                  <div style={{ position: 'relative', zIndex: 1 }}>
+                    <div
+                      style={{
+                        width: '56px',
+                        height: '56px',
+                        borderRadius: '16px',
+                        background: 'linear-gradient(135deg, #16296b, #1d3a8a)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: colors.accent.gold,
+                        boxShadow: '0 8px 16px rgba(22, 41, 107, 0.25)',
+                        marginBottom: '1.25rem',
+                      }}
+                    >
+                      <Icon name="location" size={26} color={colors.accent.gold} />
+                    </div>
+
+                    <p
+                      className="mb-1"
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: '#5b6482',
+                      }}
+                    >
+                      VISIT US
+                    </p>
+
+                    <h3
+                      className="fw-bold mb-3"
+                      style={{
+                        fontSize: '24px',
+                        color: '#0f1b3d',
+                      }}
+                    >
+                      Head Office
+                    </h3>
+
+                    <p
+                      style={{
+                        color: '#5b6482',
+                        lineHeight: 1.65,
+                        fontSize: '15.5px',
+                        marginBottom: '1.5rem',
+                      }}
+                    >
+                      <strong style={{ color: '#0f1b3d', fontWeight: 600 }}>
+                        GK Cabs Administrative Office
+                      </strong>
+                      <br />
+                      {contactData.addressLineOne}
+                    </p>
+
+                    <div style={{ flex: 1, minHeight: '18px' }} />
+
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Katedan+Hyderabad"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        alignSelf: 'flex-start',
+                        backgroundColor: colors.accent.gold,
+                        color: '#0f1b3d',
+                        fontWeight: 600,
+                        fontSize: '15px',
+                        textDecoration: 'none',
+                        padding: '12px 20px',
+                        borderRadius: '12px',
+                        transition: 'filter 0.2s, transform 0.2s',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.filter = 'brightness(0.95)';
+                        e.currentTarget.style.transform = 'translateY(-1px)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.filter = 'brightness(1)';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                      }}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        style={{ width: '18px', height: '18px' }}
+                      >
+                        <path d="M3 11l18-8-8 18-2-8-8-2z" />
+                      </svg>
+                      Get Directions
+                    </a>
                   </div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#0f172a' }}>Head Office</h5>
-                  <p className="mb-0" style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.6 }}>
-                    {contactData.addressLineOne}
-                  </p>
                 </motion.div>
               </motion.div>
             )}
 
-            {contactData?.addressLineTwo && (
-              <motion.div className="col-lg-3 col-md-6" variants={staggerItem}>
-                <motion.div
-                  className="h-100 p-4 position-relative"
-                  style={{
-                    backgroundColor: '#ffffff',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid #e2e8f0',
-                    boxShadow: shadows.md,
-                    overflow: 'hidden',
-                  }}
-                  whileHover={{ y: -6, borderColor: colors.accent.gold, boxShadow: shadows.xl }}
-                >
-                  <div
-                    style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: borderRadius.xl,
-                      backgroundColor: '#1e3a6e',
-                      color: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <Icon name="location" size={24} color={colors.accent.gold} />
-                  </div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#0f172a' }}>Branch Office</h5>
-                  <p className="mb-0" style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.6 }}>
-                    {contactData.addressLineTwo}
-                  </p>
-                </motion.div>
-              </motion.div>
-            )}
-
+            {/* Phone Numbers Card */}
             {(contactData?.phoneOne || contactData?.phoneTwo) && (
-              <motion.div className="col-lg-3 col-md-6" variants={staggerItem}>
+              <motion.div className="col-lg-6 col-md-12" variants={staggerItem}>
                 <motion.div
-                  className="h-100 p-4 position-relative"
+                  className="h-100 p-4 position-relative d-flex flex-column"
                   style={{
                     backgroundColor: '#ffffff',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid #e2e8f0',
-                    boxShadow: shadows.md,
+                    borderRadius: '22px',
+                    border: '1px solid #e6e9f2',
+                    boxShadow: '0 10px 30px rgba(22, 41, 107, 0.08)',
                     overflow: 'hidden',
                   }}
-                  whileHover={{ y: -6, borderColor: colors.accent.gold, boxShadow: shadows.xl }}
+                  whileHover={{ 
+                    y: -4, 
+                    boxShadow: '0 16px 38px rgba(22, 41, 107, 0.16)',
+                    transition: { duration: 0.25 }
+                  }}
                 >
+                  {/* Top gradient bar */}
                   <div
                     style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: borderRadius.xl,
-                      backgroundColor: '#1e3a6e',
-                      color: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '1rem',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: '5px',
+                      background: 'linear-gradient(90deg, #16296b, #e3c629)',
                     }}
-                  >
-                    <Icon name="phone" size={24} color={colors.accent.gold} />
-                  </div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#0f172a' }}>Phone Numbers</h5>
-                  {contactData?.phoneOne && (
-                    <p className="mb-1" style={{ fontSize: '0.95rem' }}>
-                      <a href={`tel:${contactData.phoneOne}`} style={{ color: '#1e3a6e', fontWeight: 600 }}>
-                        {contactData.phoneOne}
-                      </a>
-                    </p>
-                  )}
-                  {contactData?.phoneTwo && (
-                    <p className="mb-0" style={{ fontSize: '0.95rem' }}>
-                      <a href={`tel:${contactData.phoneTwo}`} style={{ color: '#1e3a6e', fontWeight: 600 }}>
-                        {contactData.phoneTwo}
-                      </a>
-                    </p>
-                  )}
-                </motion.div>
-              </motion.div>
-            )}
+                  />
+                  
+                  {/* Background decorative circle */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: '-60px',
+                      top: '-60px',
+                      width: '170px',
+                      height: '170px',
+                      borderRadius: '50%',
+                      background: '#fbf5d3',
+                      opacity: 0.8,
+                      zIndex: 0,
+                    }}
+                  />
 
-            {(contactData?.emailOne || contactData?.emailTwo) && (
-              <motion.div className="col-lg-3 col-md-6" variants={staggerItem}>
-                <motion.div
-                  className="h-100 p-4 position-relative"
-                  style={{
-                    backgroundColor: '#ffffff',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid #e2e8f0',
-                    boxShadow: shadows.md,
-                    overflow: 'hidden',
-                  }}
-                  whileHover={{ y: -6, borderColor: colors.accent.gold, boxShadow: shadows.xl }}
-                >
-                  <div
-                    style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: borderRadius.xl,
-                      backgroundColor: '#1e3a6e',
-                      color: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <Icon name="direct-notification" size={24} color={colors.accent.gold} />
+                  {/* Content */}
+                  <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <div
+                      style={{
+                        width: '56px',
+                        height: '56px',
+                        borderRadius: '16px',
+                        background: 'linear-gradient(135deg, #16296b, #1d3a8a)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: colors.accent.gold,
+                        boxShadow: '0 8px 16px rgba(22, 41, 107, 0.25)',
+                        marginBottom: '1.25rem',
+                      }}
+                    >
+                      <Icon name="phone" size={26} color={colors.accent.gold} />
+                    </div>
+
+                    <p
+                      className="mb-1"
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: '#5b6482',
+                      }}
+                    >
+                      CALL US
+                    </p>
+
+                    <h3
+                      className="fw-bold mb-3"
+                      style={{
+                        fontSize: '24px',
+                        color: '#0f1b3d',
+                      }}
+                    >
+                      Phone Numbers
+                    </h3>
+
+                    <div style={{ display: 'grid', gap: '12px', marginBottom: '1.25rem' }}>
+                      {contactData?.phoneOne && (
+                        <a
+                          href={`tel:${contactData.phoneOne}`}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '12px',
+                            padding: '14px 16px',
+                            border: '1px solid #e6e9f2',
+                            borderRadius: '14px',
+                            textDecoration: 'none',
+                            color: '#0f1b3d',
+                            background: '#f6f7fb',
+                            transition: 'border-color 0.2s, background 0.2s',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.borderColor = colors.accent.gold;
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.borderColor = '#e6e9f2';
+                          }}
+                        >
+                          <span>
+                            <span
+                              style={{
+                                display: 'block',
+                                fontSize: '12px',
+                                color: '#5b6482',
+                                fontWeight: 500,
+                              }}
+                            >
+                              Bookings &amp; support
+                            </span>
+                            <span
+                              style={{
+                                fontSize: '19px',
+                                fontWeight: 600,
+                                letterSpacing: '0.02em',
+                              }}
+                            >
+                              {contactData.phoneOne}
+                            </span>
+                          </span>
+                          <span
+                            style={{
+                              flex: 'none',
+                              width: '40px',
+                              height: '40px',
+                              borderRadius: '50%',
+                              background: '#16296b',
+                              color: colors.accent.gold,
+                              display: 'grid',
+                              placeItems: 'center',
+                            }}
+                          >
+                            <Icon name="phone" size={18} color={colors.accent.gold} />
+                          </span>
+                        </a>
+                      )}
+
+                      {contactData?.phoneTwo && (
+                        <a
+                          href={`tel:${contactData.phoneTwo}`}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '12px',
+                            padding: '14px 16px',
+                            border: '1px solid #e6e9f2',
+                            borderRadius: '14px',
+                            textDecoration: 'none',
+                            color: '#0f1b3d',
+                            background: '#f6f7fb',
+                            transition: 'border-color 0.2s, background 0.2s',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.borderColor = colors.accent.gold;
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.borderColor = '#e6e9f2';
+                          }}
+                        >
+                          <span>
+                            <span
+                              style={{
+                                display: 'block',
+                                fontSize: '12px',
+                                color: '#5b6482',
+                                fontWeight: 500,
+                              }}
+                            >
+                              Outstation &amp; enquiries
+                            </span>
+                            <span
+                              style={{
+                                fontSize: '19px',
+                                fontWeight: 600,
+                                letterSpacing: '0.02em',
+                              }}
+                            >
+                              {contactData.phoneTwo}
+                            </span>
+                          </span>
+                          <span
+                            style={{
+                              flex: 'none',
+                              width: '40px',
+                              height: '40px',
+                              borderRadius: '50%',
+                              background: '#16296b',
+                              color: colors.accent.gold,
+                              display: 'grid',
+                              placeItems: 'center',
+                            }}
+                          >
+                            <Icon name="phone" size={18} color={colors.accent.gold} />
+                          </span>
+                        </a>
+                      )}
+                    </div>
+
+                    <div style={{ flex: 1, minHeight: '18px' }} />
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '14px',
+                        color: '#5b6482',
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: '8px',
+                          height: '8px',
+                          borderRadius: '50%',
+                          background: '#22c55e',
+                          boxShadow: '0 0 0 4px rgba(34, 197, 94, 0.18)',
+                        }}
+                      />
+                      Available 24/7 for rides &amp; support
+                    </div>
                   </div>
-                  <h5 className="fw-bold mb-2" style={{ color: '#0f172a' }}>Email Addresses</h5>
-                  {contactData?.emailOne && (
-                    <p className="mb-1" style={{ fontSize: '0.92rem', wordBreak: 'break-word' }}>
-                      <a href={`mailto:${contactData.emailOne}`} style={{ color: '#1e3a6e', fontWeight: 600 }}>
-                        {contactData.emailOne}
-                      </a>
-                    </p>
-                  )}
-                  {contactData?.emailTwo && (
-                    <p className="mb-0" style={{ fontSize: '0.92rem', wordBreak: 'break-word' }}>
-                      <a href={`mailto:${contactData.emailTwo}`} style={{ color: '#1e3a6e', fontWeight: 600 }}>
-                        {contactData.emailTwo}
-                      </a>
-                    </p>
-                  )}
                 </motion.div>
               </motion.div>
             )}

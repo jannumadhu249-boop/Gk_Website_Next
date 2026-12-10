@@ -13,6 +13,39 @@ const Media = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const selectedIndex = galleryImages.findIndex(
+    (image) => image.id === selectedImage?.id
+  );
+
+  const showPreviousImage = () => {
+    setSelectedImage((current) => {
+      if (!current || galleryImages.length <= 1) return current;
+
+      const currentIndex = galleryImages.findIndex(
+        (image) => image.id === current.id
+      );
+
+      const previousIndex =
+        (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+
+      return galleryImages[previousIndex];
+    });
+  };
+
+  const showNextImage = () => {
+    setSelectedImage((current) => {
+      if (!current || galleryImages.length <= 1) return current;
+
+      const currentIndex = galleryImages.findIndex(
+        (image) => image.id === current.id
+      );
+
+      const nextIndex = (currentIndex + 1) % galleryImages.length;
+
+      return galleryImages[nextIndex];
+    });
+  };
+
   useEffect(() => {
     const fetchGallery = async () => {
       try {
@@ -42,6 +75,26 @@ const Media = () => {
 
     fetchGallery();
   }, []);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        showPreviousImage();
+      } else if (event.key === 'ArrowRight') {
+        showNextImage();
+      } else if (event.key === 'Escape') {
+        setSelectedImage(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedImage, galleryImages]);
 
   const renderGallery = () => {
     if (loading) {
@@ -228,7 +281,7 @@ const Media = () => {
       </section>
 
       {/* Animated Lightbox / Modal */}
-      <AnimatePresence>
+      {/* <AnimatePresence>
         {selectedImage && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -304,7 +357,194 @@ const Media = () => {
             </motion.div>
           </motion.div>
         )}
+      </AnimatePresence> */}
+
+      {/* Animated Lightbox / Modal */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(15, 23, 42, 0.90)',
+              backdropFilter: 'blur(6px)',
+              zIndex: 1050,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.5rem',
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: borderRadius['2xl'],
+                overflow: 'hidden',
+                maxWidth: '900px',
+                width: '100%',
+                position: 'relative',
+                boxShadow: shadows['2xl'],
+                border: `2px solid ${colors.accent.gold}`,
+              }}
+            >
+              {/* Modal Header */}
+              <div
+                className="d-flex align-items-center justify-content-between px-4 py-3"
+                style={{
+                  backgroundColor: '#1e3a6e',
+                  color: '#ffffff',
+                }}
+              >
+                <div>
+                  <h5 className="mb-0 fw-bold text-white">
+                    {selectedImage.title}
+                  </h5>
+                  <small style={{ color: '#dbeafe' }}>
+                    {selectedIndex + 1} / {galleryImages.length}
+                  </small>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  aria-label="Close modal"
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    border: `1px solid ${colors.accent.gold}`,
+                    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+                    color: colors.accent.gold,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Icon name="x-mark" size={18} color={colors.accent.gold} />
+                </button>
+              </div>
+
+              {/* Image Viewer */}
+              <div
+                style={{
+                  backgroundColor: '#0f172a',
+                  height: 'min(72vh, 650px)',
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden',
+                }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={selectedImage.id}
+                    src={selectedImage.src}
+                    alt={selectedImage.title}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.25 }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      display: 'block',
+                    }}
+                  />
+                </AnimatePresence>
+
+                {/* Previous Button */}
+                {galleryImages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={showPreviousImage}
+                    aria-label="Previous image"
+                    style={{
+                      position: 'absolute',
+                      left: '18px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '50%',
+                      border: '1px solid rgba(255,255,255,0.3)',
+                      backgroundColor: 'rgba(15,23,42,0.75)',
+                      color: '#ffffff',
+                      fontSize: '28px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      zIndex: 5,
+                      transition: 'all 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = colors.accent.gold;
+                      e.currentTarget.style.color = '#0f172a';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(15,23,42,0.75)';
+                      e.currentTarget.style.color = '#ffffff';
+                    }}
+                  >
+                    &#8249;
+                  </button>
+                )}
+
+                {/* Next Button */}
+                {galleryImages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={showNextImage}
+                    aria-label="Next image"
+                    style={{
+                      position: 'absolute',
+                      right: '18px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '50%',
+                      border: '1px solid rgba(255,255,255,0.3)',
+                      backgroundColor: 'rgba(15,23,42,0.75)',
+                      color: '#ffffff',
+                      fontSize: '28px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      zIndex: 5,
+                      transition: 'all 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = colors.accent.gold;
+                      e.currentTarget.style.color = '#0f172a';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(15,23,42,0.75)';
+                      e.currentTarget.style.color = '#ffffff';
+                    }}
+                  >
+                    &#8250;
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
       </AnimatePresence>
+
     </div>
   );
 };
