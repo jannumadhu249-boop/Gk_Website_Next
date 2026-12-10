@@ -1,0 +1,36 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "issue": "URL parameters exposing database IDs in route links",
+      "location": "src/views/Home.jsx lines ~1290, 1360, 1460 (states, districts, cities sections)",
+      "recommendation": "Remove `query: { id: ... }` from all Link components. Use only pathname/slug: `<Link href={state.slug === 'telangana' ? '/cab-service-in-telangana' : `/${state.slug}`}>`"
+    },
+    {
+      "severity": "HIGH",
+      "issue": "Location icons used instead of ticket emoji in route cards",
+      "location": "src/views/Home.jsx lines ~1308, 1378, 1478 (states, districts, cities icon-circle divs)",
+      "recommendation": "Replace `<Icon name=\"location\" size={20} color={colors.accent.gold} />` with `<span style={{ fontSize: '20px' }}>🎫</span>` in all three route card sections"
+    },
+    {
+      "severity": "HIGH",
+      "issue": "Service cards missing required buttons, emoji icons, and gradient backgrounds",
+      "location": "src/views/Home.jsx line ~795 (services section card structure)",
+      "recommendation": "Add: 1) Emoji icons at top (🚕 🔄 ⏱️ 🚗) instead of API images, 2) Flexbox layout with 'Book [Service Name]' Link button at bottom pointing to /contact, 3) Different gradient backgrounds per service type (array of 4 gradients applied by index)"
+    },
+    {
+      "severity": "MEDIUM",
+      "issue": "App screenshots section background color is white instead of dark navy",
+      "location": "src/views/Home.jsx line ~1070 (screenshots-section style)",
+      "recommendation": "Change `backgroundColor: colors.background.primary` to `backgroundColor: '#0b1530'`"
+    },
+    {
+      "severity": "MEDIUM",
+      "issue": "Phone mockup z-index conflict with road animation in features section",
+      "location": "src/views/Home.jsx line ~653 (application showcase container zIndex), src/components/RoadCarAnimation.jsx (CurvedRoadAnimation zIndex: 2)",
+      "recommendation": "Increase phone container's zIndex from 2 to 10: `<div className=\"container position-relative\" style={{ zIndex: 10 }}>`"
+    }
+  ],
+  "reviewDoc": "c:\\Moironix\\Gk Cabs Website React\\New Theme\\.agents\\2026-12-10-review.md"
+}

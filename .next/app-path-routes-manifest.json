@@ -1,0 +1,14 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/_global-error/page": "/_global-error",
+  "/[slug]/page": "/[slug]",
+  "/about/page": "/about",
+  "/careers/page": "/careers",
+  "/contact/page": "/contact",
+  "/media/page": "/media",
+  "/page": "/",
+  "/privacy-policy/page": "/privacy-policy",
+  "/refund-policy/page": "/refund-policy",
+  "/safety/page": "/safety",
+  "/terms-conditions/page": "/terms-conditions"
+}

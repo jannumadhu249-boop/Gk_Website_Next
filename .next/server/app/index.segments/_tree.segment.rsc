@@ -1,0 +1,9 @@
+:HL["/_next/static/css/868292882b00e650.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap","style"]
+:HL["/assets/css/iconsax.css","style",{"type":"text/css"}]
+:HL["/assets/css/vendors/bootstrap.css","style",{"type":"text/css"}]
+:HL["/assets/css/swiper-bundle.min.css","style"]
+:HL["/assets/css/aos.css","style"]
+:HL["/assets/css/style.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"hQkcg-GVOOQPijuSweJHD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
