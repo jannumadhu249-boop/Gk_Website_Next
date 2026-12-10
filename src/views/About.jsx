@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -144,14 +144,14 @@ function About() {
 
   return (
     <div className="about-page-container overflow-hidden">
-      {/* ── Hero Section (Matching Home Hero) ── */}
+      {/* ΓöÇΓöÇ Hero Section (Matching Home Hero) ΓöÇΓöÇ */}
       {homeData && homepage && (
         <section
           className="hero-section position-relative overflow-hidden d-flex flex-column justify-content-between"
           id="about-hero"
           style={{
-            background: 'linear-gradient(135deg, #1e3a6e 0%, #274b8f 55%, #1d3566 100%)',
-            minHeight: 'calc(100vh - 58px)',
+            background: 'linear-gradient(180deg, #0b1530 0%, #1e3a8a 50%, #2563eb 100%)',
+            minHeight: 'calc(100vh - 60px)',
             paddingTop: '24px',
             paddingBottom: '0px',
           }}
@@ -244,7 +244,7 @@ function About() {
                           cursor: 'pointer',
                         }}
                       >
-                        {heroExpanded ? 'View Less ▲' : 'View More ▼'}
+                        {heroExpanded ? 'View Less Γû▓' : 'View More Γû╝'}
                       </button>
                     </motion.div>
                   )}
@@ -440,7 +440,7 @@ function About() {
         </section>
       )}
 
-      {/* ── About Content & Highlight Cards ── */}
+      {/* ΓöÇΓöÇ About Content & Highlight Cards ΓöÇΓöÇ */}
       <section
         className="content-section py-5"
         style={{
@@ -488,29 +488,29 @@ function About() {
             className="position-relative mb-5"
             style={{
               backgroundColor: '#ffffff',
-              borderRadius: borderRadius['2xl'],
+              borderRadius: '28px',
               border: '1px solid #e2e8f0',
-              boxShadow: shadows.lg,
+              boxShadow: '0 12px 32px rgba(22, 41, 107, 0.12)',
               overflow: 'hidden',
             }}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            whileHover={{ y: -4, boxShadow: shadows.xl }}
+            whileHover={{ y: -6, boxShadow: '0 16px 48px rgba(22, 41, 107, 0.18)' }}
           >
             <div
               style={{
-                height: '4px',
+                height: '5px',
                 background: `linear-gradient(90deg, ${colors.primary.main}, ${colors.accent.gold}, ${colors.primary.main})`,
               }}
             />
             <div
               className="about-content"
               style={{
-                padding: '2.5rem',
+                padding: '3rem 2.5rem',
                 color: '#1e293b',
                 lineHeight: 1.85,
-                fontSize: '1.05rem',
+                fontSize: '1.08rem',
               }}
               dangerouslySetInnerHTML={{ __html: aboutUs?.description || '' }}
             />
@@ -518,27 +518,21 @@ function About() {
         </div>
       </section>
 
-      {/* ── Our Goal Section ── */}
-      <section
-        className="py-5"
-        style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-        }}
-      >
+      {/* Section 2: Our Goal */}
+      <section className="py-5" style={{ backgroundColor: '#ffffff' }}>
         <div className="container">
           <motion.div
-            className="text-center"
+            className="position-relative p-5 text-center"
             style={{
               backgroundColor: colors.primary.main,
-              borderRadius: borderRadius['2xl'],
-              padding: '3rem 2rem',
-              border: `2px solid ${colors.accent.gold}`,
-              boxShadow: `0 0 40px rgba(255, 215, 0, 0.2)`,
+              borderRadius: '28px',
+              border: `3px solid ${colors.accent.gold}`,
+              boxShadow: shadows.xl,
             }}
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6 }}
           >
             <h2
               className="fw-bold mb-0"
@@ -548,37 +542,22 @@ function About() {
                 lineHeight: 1.4,
               }}
             >
-              Make booking transportation{' '}
-              <span style={{ color: colors.accent.gold }}>easy, convenient and accessible</span>{' '}
-              for everyone.
+              Make booking transportation easy, convenient and accessible for everyone.
             </h2>
           </motion.div>
         </div>
       </section>
 
-      {/* ── Your Journey, Our Service Section ── */}
-      <section className="py-5" style={{ backgroundColor: '#f8fafc' }}>
+      {/* Section 3: Your Journey, Our Service */}
+      <section className="py-5" style={{ backgroundColor: colors.background.secondary }}>
         <div className="container">
           <motion.div
             className="text-center mb-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            <span
-              className="badge mb-3"
-              style={{
-                backgroundColor: `${colors.accent.gold}25`,
-                color: colors.primary.main,
-                padding: '0.5rem 1.25rem',
-                borderRadius: borderRadius.xl,
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: `1px solid ${colors.accent.gold}`,
-              }}
-            >
-              Services
-            </span>
             <h2
               className="fw-bold mb-3"
               style={{
@@ -588,6 +567,16 @@ function About() {
             >
               Your Journey, Our Service
             </h2>
+            <p
+              className="mx-auto"
+              style={{
+                maxWidth: '700px',
+                fontSize: '1.05rem',
+                color: colors.text.secondary,
+              }}
+            >
+              Every journey is different. Pick the category that fits your plan — subject to availability and service area.
+            </p>
           </motion.div>
 
           <motion.div
@@ -598,370 +587,69 @@ function About() {
             variants={staggerContainer}
           >
             {[
-              {
-                num: '01',
-                title: 'City Rides',
-                desc: 'Everyday travel: office, shopping, hospital visits, airport trips and local sightseeing.',
-                vehicles: 'Bike · Scooty · Auto · Mini Car · Sedan · SUV',
-              },
-              {
-                num: '02',
-                title: 'Airport Transfers',
-                desc: 'Timely pickup and drop for arrivals and departures, with room for family and luggage.',
-                vehicles: 'Sedan · Innova · Crysta',
-              },
-              {
-                num: '03',
-                title: 'One-Way Cabs',
-                desc: 'Travel to your destination without paying for a return journey. Great for weddings and relocations.',
-                vehicles: 'Sedan · SUV · Innova',
-              },
-              {
-                num: '04',
-                title: 'Round-Trip Cabs',
-                desc: 'Family vacations, temple visits and weekend travel with a driver for the full trip.',
-                vehicles: 'Sedan · Ertiga · Crysta',
-              },
-              {
-                num: '05',
-                title: 'Hourly Rentals',
-                desc: 'Several stops in one go? Keep a vehicle for business meetings, shopping or events.',
-                vehicles: 'Flexible hours',
-              },
-              {
-                num: '06',
-                title: 'Outstation Travel',
-                desc: 'Weekend getaways, pilgrimages and business journeys to other cities.',
-                vehicles: 'Sedan · Innova · Crysta',
-              },
-              {
-                num: '07',
-                title: 'Family & Group',
-                desc: 'Larger groups, corporate trips, schools and sightseeing in one comfortable vehicle.',
-                vehicles: '12–17 Seater Tempo · Mini Bus',
-              },
-              {
-                num: '08',
-                title: 'Tempo Traveller & Bus',
-                desc: 'Buses for weddings, events, school trips and long-distance group travel.',
-                vehicles: '12–50 Seater',
-              },
-              {
-                num: '09',
-                title: 'Goods & Commercial',
-                desc: 'Move bikes, scooters, parcels and commercial materials on demand.',
-                vehicles: '2/3-Wheeler · Tata ACE · Pickup · Trucks',
-              },
-            ].map((item, idx) => (
+              { num: '01', title: 'City Rides', desc: 'Quick trips around town', vehicles: 'Bike · Auto · Sedan · SUV' },
+              { num: '02', title: 'Airport Transfers', desc: 'Reliable pickup and drop-off', vehicles: 'Sedan · SUV · Premium' },
+              { num: '03', title: 'One-Way Cabs', desc: 'Single-direction outstation travel', vehicles: 'Sedan · SUV' },
+              { num: '04', title: 'Round-Trip Cabs', desc: 'Return journey included', vehicles: 'Sedan · SUV' },
+              { num: '05', title: 'Hourly Rentals', desc: 'Book by the hour for errands', vehicles: 'Sedan · SUV' },
+              { num: '06', title: 'Outstation Travel', desc: 'Long-distance comfort', vehicles: 'Sedan · SUV · Premium' },
+              { num: '07', title: 'Family & Group', desc: 'Space for everyone', vehicles: 'SUV · Traveller' },
+              { num: '08', title: 'Tempo Traveller & Bus', desc: 'Large groups and events', vehicles: '12-seater · 17-seater · Bus' },
+              { num: '09', title: 'Goods & Commercial', desc: 'Transport cargo and supplies', vehicles: 'Pickup · Mini Truck' },
+            ].map((service, i) => (
               <motion.div
-                key={idx}
+                key={i}
                 className="col-lg-4 col-md-6"
                 variants={staggerItem}
               >
                 <motion.div
                   className="h-100 p-4"
                   style={{
-                    backgroundColor: '#0f172a',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid rgba(255, 215, 0, 0.2)',
+                    backgroundColor: '#ffffff',
+                    borderRadius: '20px',
+                    border: '1px solid #e2e8f0',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
                     transition: 'all 0.3s ease',
                   }}
                   whileHover={{
                     y: -6,
-                    borderColor: colors.accent.gold,
-                    boxShadow: `0 10px 30px rgba(255, 215, 0, 0.25)`,
-                  }}
-                >
-                  <div
-                    className="badge mb-3"
-                    style={{
-                      backgroundColor: colors.accent.gold,
-                      color: '#0f172a',
-                      fontSize: '1.1rem',
-                      fontWeight: 700,
-                      padding: '0.4rem 1rem',
-                      borderRadius: borderRadius.lg,
-                    }}
-                  >
-                    {item.num}
-                  </div>
-                  <h4
-                    className="fw-bold mb-3"
-                    style={{ color: colors.text.inverse, fontSize: '1.35rem' }}
-                  >
-                    {item.title}
-                  </h4>
-                  <p
-                    style={{
-                      color: 'rgba(255, 255, 255, 0.75)',
-                      fontSize: '0.95rem',
-                      lineHeight: 1.6,
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    {item.desc}
-                  </p>
-                  <p
-                    style={{
-                      color: colors.accent.gold,
-                      fontSize: '0.85rem',
-                      fontWeight: 600,
-                      marginBottom: 0,
-                    }}
-                  >
-                    {item.vehicles}
-                  </p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Convenient Booking Section ── */}
-      <section
-        className="py-5"
-        style={{
-          background: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)',
-        }}
-      >
-        <div className="container">
-          <motion.div
-            className="text-center mb-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span
-              className="badge mb-3"
-              style={{
-                backgroundColor: `${colors.accent.gold}25`,
-                color: colors.accent.gold,
-                padding: '0.5rem 1.25rem',
-                borderRadius: borderRadius.xl,
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: `1px solid ${colors.accent.gold}`,
-              }}
-            >
-              How It Works
-            </span>
-            <h2
-              className="fw-bold"
-              style={{
-                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-                color: colors.text.inverse,
-              }}
-            >
-              Convenient Booking
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="row g-4"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
-            {[
-              {
-                step: '01',
-                title: 'Share your trip',
-                desc: 'Pickup and drop location, travel requirement and preferred vehicle category.',
-                icon: 'map-pin',
-              },
-              {
-                step: '02',
-                title: 'Choose a vehicle',
-                desc: 'From bikes and sedans to Tempo Travellers, buses and goods vehicles.',
-                icon: 'car',
-              },
-              {
-                step: '03',
-                title: 'Ride with confidence',
-                desc: 'A professional driver and a comfortable journey, city ride or outstation.',
-                icon: 'check-badge',
-              },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                className="col-lg-4"
-                variants={staggerItem}
-              >
-                <motion.div
-                  className="text-center p-4"
-                  style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                    backdropFilter: 'blur(10px)',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    transition: 'all 0.3s ease',
-                  }}
-                  whileHover={{
-                    y: -6,
-                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                    boxShadow: '0 12px 32px rgba(22, 41, 107, 0.12)',
                   }}
                 >
                   <div
                     className="mb-3"
                     style={{
-                      fontSize: '3rem',
-                      fontWeight: 700,
+                      display: 'inline-block',
+                      padding: '0.5rem 1rem',
+                      backgroundColor: `${colors.accent.gold}25`,
                       color: colors.accent.gold,
+                      borderRadius: '12px',
+                      fontSize: '1rem',
+                      fontWeight: 700,
                     }}
                   >
-                    {item.step}
+                    {service.num}
                   </div>
-                  <div
-                    className="mb-3 mx-auto"
-                    style={{
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      backgroundColor: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon name={item.icon} size={28} color="#0f172a" />
-                  </div>
-                  <h4
-                    className="fw-bold mb-3"
-                    style={{ color: colors.text.inverse, fontSize: '1.3rem' }}
-                  >
-                    {item.title}
-                  </h4>
-                  <p
-                    style={{
-                      color: 'rgba(255, 255, 255, 0.75)',
-                      fontSize: '0.95rem',
-                      lineHeight: 1.6,
-                      marginBottom: 0,
-                    }}
-                  >
-                    {item.desc}
-                  </p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Built Around Your Travel Section ── */}
-      <section className="py-5" style={{ backgroundColor: '#f8fafc' }}>
-        <div className="container">
-          <motion.div
-            className="text-center mb-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span
-              className="badge mb-3"
-              style={{
-                backgroundColor: `${colors.accent.gold}25`,
-                color: colors.primary.main,
-                padding: '0.5rem 1.25rem',
-                borderRadius: borderRadius.xl,
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: `1px solid ${colors.accent.gold}`,
-              }}
-            >
-              Features
-            </span>
-            <h2
-              className="fw-bold"
-              style={{
-                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-                color: colors.text.primary,
-              }}
-            >
-              Built Around Your Travel
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="row g-4"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
-            {[
-              {
-                title: 'Multiple Vehicle Choices',
-                desc: 'Solo trip on a Bike or Auto, family trip in an Ertiga, Kia Carens or Innova Crysta, group travel in a Tempo Traveller, Urbania or Mini Bus.',
-                icon: 'truck',
-              },
-              {
-                title: 'Professional Drivers',
-                desc: 'Drivers are expected to follow responsible driving practices and provide customers with a courteous travel experience.',
-                icon: 'user-group',
-              },
-              {
-                title: 'Business & Corporate Travel',
-                desc: 'Office commutes, business meetings, airport transfers and client visits with suitable vehicle categories for professionals.',
-                icon: 'briefcase',
-              },
-              {
-                title: 'Family Travel & Pilgrimage',
-                desc: 'Comfortable transport for families, elders and groups travelling to temples, tourist destinations and other locations.',
-                icon: 'home',
-              },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                className="col-lg-6 col-md-6"
-                variants={staggerItem}
-              >
-                <motion.div
-                  className="h-100 p-4"
-                  style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.7)',
-                    backdropFilter: 'blur(10px)',
-                    borderRadius: borderRadius['2xl'],
-                    border: '1px solid rgba(11, 21, 48, 0.1)',
-                    transition: 'all 0.3s ease',
-                  }}
-                  whileHover={{
-                    y: -6,
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    boxShadow: shadows.lg,
-                  }}
-                >
-                  <div
-                    className="mb-3"
-                    style={{
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: borderRadius.xl,
-                      backgroundColor: colors.accent.gold,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon name={item.icon} size={28} color="#0f172a" />
-                  </div>
-                  <h4
-                    className="fw-bold mb-3"
+                  <h5
+                    className="fw-bold mb-2"
                     style={{ color: colors.text.primary, fontSize: '1.3rem' }}
                   >
-                    {item.title}
-                  </h4>
+                    {service.title}
+                  </h5>
+                  <p
+                    className="mb-3"
+                    style={{ color: colors.text.secondary, fontSize: '0.95rem' }}
+                  >
+                    {service.desc}
+                  </p>
                   <p
                     style={{
-                      color: colors.text.secondary,
-                      fontSize: '0.95rem',
-                      lineHeight: 1.6,
+                      color: colors.text.tertiary,
+                      fontSize: '0.85rem',
                       marginBottom: 0,
                     }}
                   >
-                    {item.desc}
+                    {service.vehicles}
                   </p>
                 </motion.div>
               </motion.div>
@@ -970,7 +658,7 @@ function About() {
         </div>
       </section>
 
-      {/* ── Why Choose GK CABS Section ── */}
+      {/* Section 4: Convenient Booking */}
       <section className="py-5" style={{ backgroundColor: '#ffffff' }}>
         <div className="container">
           <motion.div
@@ -978,23 +666,199 @@ function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            <span
-              className="badge mb-3"
+            <h2
+              className="fw-bold mb-3"
               style={{
-                backgroundColor: `${colors.accent.gold}25`,
-                color: colors.primary.main,
-                padding: '0.5rem 1.25rem',
-                borderRadius: borderRadius.xl,
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: `1px solid ${colors.accent.gold}`,
+                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+                color: colors.text.primary,
               }}
             >
-              Why Us
-            </span>
+              Convenient Booking
+            </h2>
+            <p
+              className="mx-auto"
+              style={{
+                maxWidth: '700px',
+                fontSize: '1.05rem',
+                color: colors.text.secondary,
+              }}
+            >
+              We believe booking transportation should be straightforward.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="row g-4"
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+          >
+            {[
+              { icon: 'map-pin', title: 'Share your trip', desc: 'Enter pickup, destination, and when you need to go.' },
+              { icon: 'car', title: 'Choose a vehicle', desc: 'Select from bike, auto, sedan, SUV or larger options.' },
+              { icon: 'check-circle', title: 'Ride with confidence', desc: 'Track your driver live and pay your way.' },
+            ].map((step, i) => (
+              <motion.div
+                key={i}
+                className="col-lg-4"
+                variants={staggerItem}
+              >
+                <motion.div
+                  className="h-100 p-4 text-center"
+                  style={{
+                    backgroundColor: colors.background.secondary,
+                    borderRadius: '20px',
+                    border: '1px solid #e2e8f0',
+                    transition: 'all 0.3s ease',
+                  }}
+                  whileHover={{ y: -4 }}
+                >
+                  <div
+                    className="mb-3 mx-auto"
+                    style={{
+                      width: '64px',
+                      height: '64px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: `${colors.accent.gold}25`,
+                      borderRadius: '16px',
+                    }}
+                  >
+                    <Icon name={step.icon} size={32} color={colors.accent.gold} />
+                  </div>
+                  <h5
+                    className="fw-bold mb-2"
+                    style={{ color: colors.text.primary, fontSize: '1.2rem' }}
+                  >
+                    {step.title}
+                  </h5>
+                  <p
+                    style={{ color: colors.text.secondary, fontSize: '0.95rem', marginBottom: 0 }}
+                  >
+                    {step.desc}
+                  </p>
+                </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Section 5: Built Around Your Travel */}
+      <section className="py-5" style={{ backgroundColor: colors.background.secondary }}>
+        <div className="container">
+          <motion.div
+            className="text-center mb-5"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
             <h2
-              className="fw-bold"
+              className="fw-bold mb-3"
+              style={{
+                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+                color: colors.text.primary,
+              }}
+            >
+              Built Around Your Travel
+            </h2>
+            <p
+              className="mx-auto"
+              style={{
+                maxWidth: '700px',
+                fontSize: '1.05rem',
+                color: colors.text.secondary,
+              }}
+            >
+              Comfort, professionalism and choice on every ride.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="row g-4"
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+          >
+            {[
+              { icon: 'car', title: 'Multiple Vehicle Choices', desc: 'From bikes to buses, choose what suits your trip and budget.' },
+              { icon: 'user-group', title: 'Professional Drivers', desc: 'Experienced, courteous drivers who know the routes.' },
+              { icon: 'briefcase', title: 'Business & Corporate Travel', desc: 'Reliable, punctual service for work trips and meetings.' },
+              { icon: 'users', title: 'Family Travel & Pilgrimage', desc: 'Safe, comfortable vehicles for family outings and spiritual journeys.' },
+            ].map((feature, i) => (
+              <motion.div
+                key={i}
+                className="col-lg-6"
+                variants={staggerItem}
+              >
+                <motion.div
+                  className="h-100 p-4"
+                  style={{
+                    backgroundColor: '#ffffff',
+                    borderRadius: '20px',
+                    border: '1px solid #e2e8f0',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
+                    transition: 'all 0.3s ease',
+                  }}
+                  whileHover={{
+                    y: -4,
+                    boxShadow: '0 12px 32px rgba(22, 41, 107, 0.12)',
+                  }}
+                >
+                  <div className="d-flex align-items-start gap-3">
+                    <div
+                      className="flex-shrink-0"
+                      style={{
+                        width: '56px',
+                        height: '56px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: `${colors.accent.gold}25`,
+                        borderRadius: '14px',
+                      }}
+                    >
+                      <Icon name={feature.icon} size={28} color={colors.accent.gold} />
+                    </div>
+                    <div className="flex-grow-1">
+                      <h5
+                        className="fw-bold mb-2"
+                        style={{ color: colors.text.primary, fontSize: '1.2rem' }}
+                      >
+                        {feature.title}
+                      </h5>
+                      <p
+                        style={{ color: colors.text.secondary, fontSize: '0.95rem', marginBottom: 0 }}
+                      >
+                        {feature.desc}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Section 6: Why Choose GK CABS? */}
+      <section className="py-5" style={{ backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <motion.div
+            className="text-center mb-5"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2
+              className="fw-bold mb-3"
               style={{
                 fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
                 color: colors.text.primary,
@@ -1002,18 +866,30 @@ function About() {
             >
               Why Choose GK CABS?
             </h2>
+            <p
+              className="mx-auto"
+              style={{
+                maxWidth: '700px',
+                fontSize: '1.05rem',
+                color: colors.text.secondary,
+              }}
+            >
+              Convenience and choice, together on one platform.
+            </p>
           </motion.div>
 
           <motion.div
             className="p-5"
             style={{
-              backgroundColor: '#f8fafc',
-              borderRadius: borderRadius['2xl'],
-              border: `2px solid ${colors.accent.gold}40`,
+              backgroundColor: '#ffffff',
+              borderRadius: '24px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
             }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
             <div className="row g-4">
               {[
@@ -1025,28 +901,28 @@ function About() {
                 'Family & group travel',
                 'Goods transportation',
                 'Convenient booking',
-              ].map((item, idx) => (
-                <div key={idx} className="col-md-6">
+              ].map((item, i) => (
+                <div key={i} className="col-lg-6">
                   <div className="d-flex align-items-center gap-3">
                     <div
                       style={{
                         width: '32px',
                         height: '32px',
-                        borderRadius: '50%',
-                        backgroundColor: colors.accent.gold,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        backgroundColor: '#10b981',
+                        borderRadius: '50%',
                         flexShrink: 0,
                       }}
                     >
-                      <Icon name="check" size={18} color="#0f172a" />
+                      <Icon name="check" size={18} color="#ffffff" />
                     </div>
                     <span
                       style={{
-                        color: colors.text.primary,
                         fontSize: '1.05rem',
-                        fontWeight: 600,
+                        color: colors.text.primary,
+                        fontWeight: 500,
                       }}
                     >
                       {item}
@@ -1059,112 +935,92 @@ function About() {
         </div>
       </section>
 
-      {/* ── Our Vision & Commitment Section ── */}
-      <section
-        className="py-5"
-        style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-        }}
-      >
+      {/* Section 7: Our Vision & Commitment */}
+      <section className="py-5" style={{ backgroundColor: colors.background.secondary }}>
         <div className="container">
-          <div className="row g-4">
-            {/* Our Vision */}
-            <motion.div
-              className="col-lg-6"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+          <motion.div
+            className="row g-4"
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+          >
+            <motion.div className="col-lg-6" variants={staggerItem}>
               <motion.div
                 className="h-100 p-5"
                 style={{
                   backgroundColor: colors.primary.main,
-                  borderRadius: borderRadius['2xl'],
+                  borderRadius: '24px',
                   border: `2px solid ${colors.accent.gold}`,
-                  boxShadow: `0 0 30px rgba(255, 215, 0, 0.15)`,
+                  boxShadow: shadows.xl,
                 }}
-                whileHover={{
-                  y: -6,
-                  boxShadow: `0 0 40px rgba(255, 215, 0, 0.25)`,
-                }}
+                whileHover={{ y: -4 }}
               >
-                <span
-                  className="badge mb-4"
+                <div
+                  className="mb-3"
                   style={{
-                    backgroundColor: colors.accent.gold,
-                    color: '#0f172a',
+                    display: 'inline-block',
                     padding: '0.5rem 1rem',
-                    borderRadius: borderRadius.lg,
-                    fontSize: '0.85rem',
+                    backgroundColor: colors.accent.gold,
+                    color: colors.primary.main,
+                    borderRadius: '12px',
+                    fontSize: '0.9rem',
                     fontWeight: 700,
                   }}
                 >
                   Our Vision
-                </span>
+                </div>
                 <p
                   style={{
                     color: colors.text.inverse,
-                    fontSize: '1.1rem',
+                    fontSize: '1.05rem',
                     lineHeight: 1.7,
                     marginBottom: 0,
                   }}
                 >
-                  To build a convenient transportation platform where customers can access
-                  different mobility services from one place, making transportation easier for
-                  commuters, families, travellers, businesses, groups and companies with
-                  commercial needs.
+                  To be India's most trusted and accessible cab booking platform, connecting riders with reliable transportation for every journey — from daily commutes to special occasions.
                 </p>
               </motion.div>
             </motion.div>
 
-            {/* Our Commitment */}
-            <motion.div
-              className="col-lg-6"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div className="col-lg-6" variants={staggerItem}>
               <motion.div
                 className="h-100 p-5"
                 style={{
                   backgroundColor: colors.primary.main,
-                  borderRadius: borderRadius['2xl'],
+                  borderRadius: '24px',
                   border: `2px solid ${colors.accent.gold}`,
-                  boxShadow: `0 0 30px rgba(255, 215, 0, 0.15)`,
+                  boxShadow: shadows.xl,
                 }}
-                whileHover={{
-                  y: -6,
-                  boxShadow: `0 0 40px rgba(255, 215, 0, 0.25)`,
-                }}
+                whileHover={{ y: -4 }}
               >
-                <span
-                  className="badge mb-4"
+                <div
+                  className="mb-3"
                   style={{
-                    backgroundColor: colors.accent.gold,
-                    color: '#0f172a',
+                    display: 'inline-block',
                     padding: '0.5rem 1rem',
-                    borderRadius: borderRadius.lg,
-                    fontSize: '0.85rem',
+                    backgroundColor: colors.accent.gold,
+                    color: colors.primary.main,
+                    borderRadius: '12px',
+                    fontSize: '0.9rem',
                     fontWeight: 700,
                   }}
                 >
                   Our Commitment
-                </span>
+                </div>
                 <p
                   style={{
                     color: colors.text.inverse,
-                    fontSize: '1.1rem',
+                    fontSize: '1.05rem',
                     lineHeight: 1.7,
                     marginBottom: 0,
                   }}
                 >
-                  A simple, customer-focused transportation experience. We keep improving our
-                  services and vehicle choices — from the first city ride to a long-distance
-                  family journey or a goods movement for a business.
+                  We're committed to safe, comfortable, and affordable travel. Our professional drivers, diverse vehicle fleet, and straightforward booking process make transportation easy for everyone.
                 </p>
               </motion.div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

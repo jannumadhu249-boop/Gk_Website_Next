@@ -126,8 +126,8 @@ function Navbar() {
               alignItems: 'center',
               justifyContent: 'space-between',
               width: '100%',
-              minHeight: '68px',
-              padding: '8px 0',
+              minHeight: '60px',
+              padding: '6px 0',
               gap: '20px',
               backgroundColor: 'transparent',
               position: 'relative',
@@ -155,7 +155,7 @@ function Navbar() {
                 src="/assets/images/logo/gk_logo.png"
                 alt="GK Cabs Logo"
                 style={{
-                  height: '34px',
+                  height: '30px',
                   width: 'auto',
                   transition: 'height 0.3s ease',
                   display: 'block',

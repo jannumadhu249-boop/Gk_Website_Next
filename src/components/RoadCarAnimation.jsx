@@ -34,8 +34,8 @@ function YellowCabSvg({ width = 72, height = 34, showLabel = true }) {
       <rect x="8.5" y="21.5" width="3" height="4" rx="1" fill="#EF4444" />
 
       {/* Headlight & forward beam (right) */}
-      <ellipse cx="83.5" cy="24" rx="2.2" ry="1.8" fill="#FEF08A" />
-      <path d="M85 22L108 17V31L85 26Z" fill="url(#headlightBeamGrad)" opacity="0.65" />
+      {/* <ellipse cx="83.5" cy="24" rx="2.2" ry="1.8" fill="#FEF08A" />
+      <path d="M85 22L108 17V31L85 26Z" fill="url(#headlightBeamGrad)" opacity="0.65" /> */}
 
       {/* Brand text on side door */}
       {showLabel && (
@@ -230,20 +230,20 @@ export function CurvedRoadAnimation({ progress = 0 }) {
             display: 'block',
           }}
         >
-          <path
+          {/* <path
             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
             fill="none"
             stroke="rgba(10, 18, 40, 0.65)"
             strokeWidth="28"
             strokeLinecap="round"
-          />
+          /> */}
 
           <path
             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
             fill="none"
             stroke="rgba(255, 215, 0, 0.75)"
-            strokeWidth="4.5"
-            strokeDasharray="12 16"
+            strokeWidth="9"
+            // strokeDasharray="12 16"
             strokeLinecap="round"
           />
         </svg>
