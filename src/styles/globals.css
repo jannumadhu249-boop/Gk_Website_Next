@@ -529,3 +529,32 @@ code {
   overflow: hidden;
   isolation: isolate;
 }
+
+
+.cab-wheel {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: cabWheelSpin 0.45s linear infinite;
+}
+
+@keyframes cabWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes cabWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+

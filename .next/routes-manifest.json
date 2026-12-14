@@ -97,6 +97,12 @@
       "regex": "^/terms\\-conditions(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/terms\\-conditions(?:/)?$"
+    },
+    {
+      "page": "/travel-with-us",
+      "regex": "^/travel\\-with\\-us(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/travel\\-with\\-us(?:/)?$"
     }
   ],
   "dataRoutes": [],

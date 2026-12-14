@@ -106,7 +106,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Moironix\\Gk Cabs Website React\\New Theme",
+    "outputFileTracingRoot": "C:\\Moironix\\Gk Cabs Website React\\Website Next Theme",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -342,14 +342,14 @@ self.__SERVER_FILES_MANIFEST={
     "htmlLimitedBots": "[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
-    "repoRoot": "C:\\Moironix\\Gk Cabs Website React\\New Theme",
+    "repoRoot": "C:\\Moironix\\Gk Cabs Website React\\Website Next Theme",
     "turbopack": {
-      "root": "C:\\Moironix\\Gk Cabs Website React\\New Theme"
+      "root": "C:\\Moironix\\Gk Cabs Website React\\Website Next Theme"
     },
     "distDirRoot": ".next",
     "supportsImmutableAssets": false
   },
-  "appDir": "C:\\Moironix\\Gk Cabs Website React\\New Theme",
+  "appDir": "C:\\Moironix\\Gk Cabs Website React\\Website Next Theme",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",

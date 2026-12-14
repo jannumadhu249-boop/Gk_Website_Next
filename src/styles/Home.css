@@ -8,6 +8,20 @@
   opacity: 1 !important;
 }
 
+/* Services cards: kill global .service-card padding so media/content go edge-to-edge */
+.services-section .service-card,
+.services-slider-wrapper .service-card {
+  padding: 0 !important;
+  text-align: left !important;
+  overflow: hidden;
+}
+
+.services-section .service-card .service-card-content,
+.services-slider-wrapper .service-card .service-card-body,
+.services-slider-wrapper .service-card > .d-flex.flex-column.flex-grow-1 {
+  padding: 1.25rem 1.25rem 1.5rem !important;
+}
+
 .accordion-button:not(.collapsed) ~ .faq-indicator,
 .accordion-item:has(.accordion-button:not(.collapsed)) .faq-indicator {
   opacity: 1 !important;
@@ -73,7 +87,7 @@
   width: 28px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, #FFD700 100%);
+  background: linear-gradient(90deg, transparent 0%, #ffd700 100%);
   margin-right: -4px;
   margin-top: 6px;
 }

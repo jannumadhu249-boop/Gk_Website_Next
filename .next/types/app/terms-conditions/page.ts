@@ -1,4 +1,4 @@
-// File: C:\Moironix\Gk Cabs Website React\New Theme\src\app\terms-conditions\page.jsx
+// File: C:\Moironix\Gk Cabs Website React\Website Next Theme\src\app\terms-conditions\page.jsx
 import * as entry from '../../../../src/app/terms-conditions/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

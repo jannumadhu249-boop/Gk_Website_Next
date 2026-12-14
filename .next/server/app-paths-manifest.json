@@ -10,5 +10,6 @@
   "/privacy-policy/page": "app/privacy-policy/page.js",
   "/refund-policy/page": "app/refund-policy/page.js",
   "/safety/page": "app/safety/page.js",
-  "/terms-conditions/page": "app/terms-conditions/page.js"
+  "/terms-conditions/page": "app/terms-conditions/page.js",
+  "/travel-with-us/page": "app/travel-with-us/page.js"
 }

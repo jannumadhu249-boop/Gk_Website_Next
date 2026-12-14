@@ -4,12 +4,129 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Icon from '../components/Icon';
 import IPhoneMockup from '../components/IPhoneMockup';
-import { HeroRoadAnimation, CardRoadTrack } from '../components/RoadCarAnimation';
+import { HeroRoadAnimation } from '../components/RoadCarAnimation';
 import { API_ENDPOINTS, base_url, getHomeScreenData, getCachedHomeData } from '../config/api';
-import { slideInFromLeft, slideInFromRight, staggerContainer, staggerItem, fadeUp } from '../utils/animations';
+import { slideInFromLeft, slideInFromRight } from '../utils/animations';
 import { colors, borderRadius, shadows } from '../styles/designSystem';
 import '../styles/About.css';
 import '../styles/Home.css';
+import {
+  CarFront,
+  MapPinned,
+  Plane,
+  Repeat2,
+  Clock3,
+  UsersRound,
+  Package,
+  CalendarDays,
+} from "lucide-react";
+
+const SERVICE_TITLES = new Set([
+  'city rides',
+  'airport transfers',
+  'one-way cab services',
+  'round-trip cab services',
+  'hourly rental services',
+  'outstation travel',
+  'family & group travel',
+  'tempo traveller & bus services',
+  'goods & commercial transport',
+]);
+
+const FEATURE_TITLES = new Set([
+  'multiple vehicle choices',
+  'convenient booking',
+  'professional drivers',
+  'comfortable transportation',
+  'business & corporate travel',
+  'family travel & pilgrimage trips',
+]);
+
+const whyFeatureIcons = [
+  CarFront,
+  MapPinned,
+  Plane,
+  Repeat2,
+  Clock3,
+  UsersRound,
+  Package,
+  CalendarDays,
+];
+
+function decodeHtml(text = '') {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .trim();
+}
+
+function stripTags(html = '') {
+  return decodeHtml(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+}
+
+/** Split API HTML into titled sections (API-driven, no static copy). */
+function parseAboutSections(html = '') {
+  if (!html) return [];
+
+  const parts = html.split(/<h2[^>]*>/i).filter(Boolean);
+  return parts
+    .map((part) => {
+      const closeIdx = part.search(/<\/h2>/i);
+      if (closeIdx < 0) return null;
+      const title = decodeHtml(part.slice(0, closeIdx).replace(/<[^>]+>/g, ''));
+      const body = part
+        .slice(closeIdx + 5)
+        .replace(/(?:<p>\s*(?:&nbsp;|\s)*<\/p>\s*)+/gi, '')
+        .trim();
+      return { title, body, key: title.toLowerCase() };
+    })
+    .filter(Boolean);
+}
+
+function extractListItems(html = '') {
+  const items = [];
+  const liMatches = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+  if (liMatches.length) {
+    liMatches.forEach((m) => {
+      const text = stripTags(m[1]);
+      if (text) items.push(text);
+    });
+    return items;
+  }
+
+  // API pattern: <p><strong>Label</strong> - detail</p>
+  const labeled = [...html.matchAll(/<p[^>]*>\s*<strong>([\s\S]*?)<\/strong>\s*[-–—:]?\s*([\s\S]*?)<\/p>/gi)];
+  if (labeled.length) {
+    labeled.forEach((m) => {
+      const label = stripTags(m[1]);
+      if (label) items.push(label);
+    });
+    return items;
+  }
+
+  const pMatches = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)];
+  pMatches.forEach((m) => {
+    const text = stripTags(m[1]).replace(/^[-•]\s*/, '');
+    if (text && text.length < 140 && !/^gk cabs brings/i.test(text)) items.push(text);
+  });
+  return items;
+}
+
+function extractClosingBlocks(html = '') {
+  const blocks = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/gi;
+  let match;
+  while ((match = re.exec(html)) !== null) {
+    blocks.push({
+      title: decodeHtml(match[1].replace(/<[^>]+>/g, '')),
+      body: match[2].replace(/(?:<p>\s*(?:&nbsp;|\s)*<\/p>\s*)+/gi, '').trim(),
+    });
+  }
+  return blocks;
+}
 
 function About() {
   const [homeData, setHomeData] = useState(getCachedHomeData);
@@ -26,7 +143,7 @@ function About() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
           }),
-          getHomeScreenData()
+          getHomeScreenData(),
         ]);
 
         if (!aboutRes.ok) throw new Error(`About API error: ${aboutRes.status}`);
@@ -42,7 +159,6 @@ function About() {
         if (homeJson && homeJson.success) {
           setHomeData(homeJson);
         }
-
       } catch (err) {
         setError(err.message);
       } finally {
@@ -54,56 +170,56 @@ function About() {
   }, []);
 
   useEffect(() => {
-    if (aboutUs) {
-      document.title = aboutUs.title || "About Us - Gk Cabs";
-      
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', "Learn more about Gk Cabs, our mission, and why we are India's leading taxi service provider.");
-      }
+    if (!aboutUs) return;
+    document.title = aboutUs.title || 'About Us - GK Cabs';
 
-      const metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (metaKeywords) {
-        metaKeywords.setAttribute('content', "Gk Cabs mission, about taxi service, professional drivers, reliable transport");
-      }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        "Learn more about GK Cabs, our mission, and why we are India's leading taxi service provider."
+      );
     }
   }, [aboutUs]);
 
   useEffect(() => {
-    if (homeData) {
-      const timer = setTimeout(() => {
-        const heroSwiperConfig = {
-          direction: 'vertical',
-          slidesPerView: 1,
-          loop: true,
-          speed: 800,
-          autoplay: { delay: 2200, disableOnInteraction: false },
-          lazy: true,
-        };
+    if (!homeData) return undefined;
 
-        if (document.querySelector('#aboutHeroUserSlider')) {
-          new window.Swiper('#aboutHeroUserSlider', heroSwiperConfig);
-        }
-        if (document.querySelector('#aboutHeroDriverSlider')) {
-          new window.Swiper('#aboutHeroDriverSlider', heroSwiperConfig);
-        }
-      }, 100);
+    const timer = setTimeout(() => {
+      const heroSwiperConfig = {
+        direction: 'vertical',
+        slidesPerView: 1,
+        loop: true,
+        speed: 800,
+        autoplay: { delay: 2200, disableOnInteraction: false },
+        lazy: true,
+      };
 
-      return () => clearTimeout(timer);
-    }
+      if (document.querySelector('#aboutHeroUserSlider')) {
+        new window.Swiper('#aboutHeroUserSlider', heroSwiperConfig);
+      }
+      if (document.querySelector('#aboutHeroDriverSlider')) {
+        new window.Swiper('#aboutHeroDriverSlider', heroSwiperConfig);
+      }
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [homeData]);
 
-  // Loading state
   if (loading) {
     return (
-      <motion.div 
-        className="d-flex flex-column justify-content-center align-items-center" 
+      <motion.div
+        className="d-flex flex-column justify-content-center align-items-center"
         style={{ minHeight: '400px' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="spinner-border text-primary mb-3" role="status" style={{ width: '3rem', height: '3rem' }}>
+        <div
+          className="spinner-border mb-3"
+          role="status"
+          style={{ width: '3rem', height: '3rem', color: colors.accent.gold }}
+        >
           <span className="visually-hidden">Loading...</span>
         </div>
         <p className="text-muted">Loading...</p>
@@ -111,11 +227,10 @@ function About() {
     );
   }
 
-  // Error state
   if (error) {
     return (
-      <motion.div 
-        className="alert alert-danger m-4" 
+      <motion.div
+        className="alert alert-danger m-4"
         role="alert"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -125,11 +240,10 @@ function About() {
     );
   }
 
-  // Only require aboutUs, homeData is optional for hero
   if (!aboutUs) {
     return (
-      <motion.div 
-        className="alert alert-warning m-4" 
+      <motion.div
+        className="alert alert-warning m-4"
         role="alert"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -142,9 +256,22 @@ function About() {
   const { homepage, contactus } = homeData || {};
   const imageBaseUrl = base_url;
 
+  const sections = parseAboutSections(aboutUs?.description || '');
+  const introSection = sections.find((s) => s.key.includes('about us')) || sections[0];
+  const journeySection = sections.find((s) => s.key.includes('your journey'));
+  const serviceSections = sections.filter((s) => SERVICE_TITLES.has(s.key));
+  const featureSections = sections.filter((s) => FEATURE_TITLES.has(s.key));
+  const whySection = sections.find((s) => s.key.includes('why choose'));
+  const visionSection = sections.find((s) => s.key === 'our vision');
+  const commitmentSection = sections.find((s) => s.key === 'our commitment');
+  const whyItems = extractListItems(whySection?.body || '');
+  const commitmentClosings = extractClosingBlocks(commitmentSection?.body || '');
+  const commitmentBodyOnly = (commitmentSection?.body || '').replace(/<h3[\s\S]*$/i, '').trim();
+  const visionBodyOnly = (visionSection?.body || '').replace(/<h3[\s\S]*$/i, '').trim();
+
   return (
     <div className="about-page-container overflow-hidden">
-      {/* ΓöÇΓöÇ Hero Section (Matching Home Hero) ΓöÇΓöÇ */}
+      {/* ── Hero Section (unchanged) ── */}
       {homeData && homepage && (
         <section
           className="hero-section position-relative overflow-hidden d-flex flex-column justify-content-between"
@@ -231,7 +358,8 @@ function About() {
                             left: 0,
                             right: 0,
                             height: '34px',
-                            background: 'linear-gradient(180deg, transparent 0%, rgba(32, 62, 118, 0.95) 100%)',
+                            background:
+                              'linear-gradient(180deg, transparent 0%, rgba(32, 62, 118, 0.95) 100%)',
                             pointerEvents: 'none',
                           }}
                         />
@@ -244,7 +372,7 @@ function About() {
                           zIndex: 15,
                           backgroundColor: 'rgba(255, 215, 0, 0.16)',
                           color: colors.accent.gold,
-                          border: `1px solid rgba(255, 215, 0, 0.5)`,
+                          border: '1px solid rgba(255, 215, 0, 0.5)',
                           borderRadius: '999px',
                           fontSize: '0.8rem',
                           fontWeight: 600,
@@ -328,14 +456,14 @@ function About() {
                       width: '280px',
                       height: '280px',
                       borderRadius: '50%',
-                      background: 'radial-gradient(circle, rgba(255, 215, 0, 0.32) 0%, transparent 70%)',
+                      background:
+                        'radial-gradient(circle, rgba(255, 215, 0, 0.32) 0%, transparent 70%)',
                       filter: 'blur(12px)',
                       pointerEvents: 'none',
                       zIndex: 0,
                     }}
                   />
 
-                  {/* User App iPhone (Vertical Scroll) */}
                   <motion.div
                     className="d-flex flex-column align-items-center position-relative"
                     style={{ zIndex: 1 }}
@@ -343,7 +471,11 @@ function About() {
                     transition={{ duration: 0.3 }}
                   >
                     <IPhoneMockup width={220} height={430}>
-                      <div className="screen-slider swiper" id="aboutHeroUserSlider" style={{ width: '100%', height: '100%', backgroundColor: '#ffffff' }}>
+                      <div
+                        className="screen-slider swiper"
+                        id="aboutHeroUserSlider"
+                        style={{ width: '100%', height: '100%', backgroundColor: '#ffffff' }}
+                      >
                         <div className="swiper-wrapper">
                           {homepage?.userAppImages?.map((img, i) => (
                             <div className="swiper-slide" key={i} style={{ height: '100%' }}>
@@ -373,7 +505,6 @@ function About() {
                     </span>
                   </motion.div>
 
-                  {/* Driver App iPhone (Vertical Scroll) */}
                   <motion.div
                     className="d-flex flex-column align-items-center position-relative"
                     style={{ zIndex: 1, marginTop: '24px' }}
@@ -381,7 +512,11 @@ function About() {
                     transition={{ duration: 0.3 }}
                   >
                     <IPhoneMockup width={220} height={430}>
-                      <div className="screen-slider swiper" id="aboutHeroDriverSlider" style={{ width: '100%', height: '100%', backgroundColor: '#ffffff' }}>
+                      <div
+                        className="screen-slider swiper"
+                        id="aboutHeroDriverSlider"
+                        style={{ width: '100%', height: '100%', backgroundColor: '#ffffff' }}
+                      >
                         <div className="swiper-wrapper">
                           {homepage?.driverAppImages?.map((img, i) => (
                             <div className="swiper-slide" key={i} style={{ height: '100%' }}>
@@ -415,7 +550,6 @@ function About() {
             </div>
           </div>
 
-          {/* Decorative Glows */}
           <div
             className="position-absolute"
             style={{
@@ -447,81 +581,361 @@ function About() {
         </section>
       )}
 
-      {/* ΓöÇΓöÇ About Content & Highlight Cards ΓöÇΓöÇ */}
-      <section
-        className="content-section py-5"
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          backgroundColor: colors.background.secondary,
-        }}
-      >
-        <div className="container py-3">
-          {/* Section Header */}
-          <motion.div
-            className="text-center mb-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <span
-              className="badge mb-3"
-              style={{
-                backgroundColor: `${colors.accent.gold}25`,
-                color: colors.primary.main,
-                padding: '0.5rem 1.25rem',
-                borderRadius: borderRadius.xl,
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: `1px solid ${colors.accent.gold}`,
-              }}
+      {/* ── API content — neat structured layout (hero untouched) ── */}
+      <section className="about-body">
+        <div className="about-body-wrap">
+          {(introSection || journeySection) && (
+            <motion.div
+              className="about-intro-panel"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
             >
-              Our Story
-            </span>
-            <h2
-              className="fw-bold mb-2"
-              style={{
-                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-                color: colors.text.primary,
-              }}
-            >
-              {aboutUs?.title || 'About GK Cabs'}
-            </h2>
-          </motion.div>
+              <div className="about-intro-copy">
+                <span className="about-kicker">Our Story</span>
+                <h2>{aboutUs?.title || introSection?.title || 'About Us - GKCABS'}</h2>
+                {introSection?.body && (
+                  <div
+                    className="about-rich"
+                    dangerouslySetInnerHTML={{ __html: introSection.body }}
+                  />
+                )}
+              </div>
+              {journeySection && (
+                <aside className="about-intro-aside">
+                  <span className="about-kicker light">{journeySection.title}</span>
+                  <div
+                    className="about-rich"
+                    dangerouslySetInnerHTML={{ __html: journeySection.body }}
+                  />
+                </aside>
+              )}
+            </motion.div>
+          )}
 
-          {/* Main API Description Card */}
-          <motion.div
-            className="position-relative mb-5"
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '28px',
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 12px 32px rgba(22, 41, 107, 0.12)',
-              overflow: 'hidden',
-            }}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            whileHover={{ y: -6, boxShadow: '0 16px 48px rgba(22, 41, 107, 0.18)' }}
-          >
-            <div
-              style={{
-                height: '5px',
-                background: `linear-gradient(90deg, ${colors.primary.main}, ${colors.accent.gold}, ${colors.primary.main})`,
-              }}
-            />
-            <div
-              className="about-content"
-              style={{
-                padding: '3rem 2.5rem',
-                color: '#1e293b',
-                lineHeight: 1.85,
-                fontSize: '1.08rem',
-              }}
-              dangerouslySetInnerHTML={{ __html: aboutUs?.description || '' }}
-            />
-          </motion.div>
+          {serviceSections.length > 0 && (
+            <motion.div
+              className="about-block"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+            >
+              <div className="about-block-head">
+                <span className="about-kicker">Services</span>
+                <h3>Your Journey, Our Service</h3>
+              </div>
+              <div className="about-service-grid">
+                {serviceSections.map((section, index) => (
+                  <article className="about-service-tile" key={section.title}>
+                    <span className="about-service-num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h4>{section.title}</h4>
+                    <div
+                      className="about-rich"
+                      dangerouslySetInnerHTML={{ __html: section.body }}
+                    />
+                  </article>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {featureSections.length > 0 && (
+            <motion.div
+              className="about-block"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+            >
+              <div className="about-block-head">
+                <span className="about-kicker">Built for you</span>
+                <h3>What makes travel easier</h3>
+              </div>
+              <div className="about-feature-list">
+                {featureSections.map((section) => (
+                  <article className="about-feature-row" key={section.title}>
+                    <h4>{section.title}</h4>
+                    <div
+                      className="about-rich"
+                      dangerouslySetInnerHTML={{ __html: section.body }}
+                    />
+                  </article>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+
+          {whySection && (
+            <motion.div
+              className="about-why-section"
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="about-why-container">
+
+                {/* Left Introduction Panel */}
+                <div className="about-why-intro">
+                  <span className="about-why-badge">
+                    WHY GK CABS
+                  </span>
+
+                  <h2>
+                    {whySection.title || "Why Choose GK CABS?"}
+                  </h2>
+
+                  {/* Decorative Road Design */}
+                  <div className="about-why-route-decoration">
+                    <svg
+                      className="about-why-route-svg"
+                      viewBox="0 0 350 260"
+                      preserveAspectRatio="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      {/* 1. Grey dotted road - left to yellow road */}
+                      <path
+                        d=" M 25 57 L 105 57 Q 120 57 132 70 L 169 119"
+                        fill="none"
+                        stroke="#aeb8d1"
+                        strokeWidth="3"
+                        strokeDasharray="2 9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* 2. Main yellow curved road */}
+                      <path
+                        d=" M -10 149 H 145 Q 158 149 169 137 L 218 85 Q 227 75 242 75 H 365"
+                        fill="none"
+                        stroke="#cbb653"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* 3. Yellow dotted road - continuing towards right */}
+                      <path
+                        d="M 210 125 L 270 185 Q 278 193 292 193 H 365"
+                        fill="none"
+                        stroke="#d7bd4e"
+                        strokeWidth="3"
+                        strokeDasharray="2 11"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* 4. Grey dotted curved road - bottom */}
+                      <path
+                        d=" M 198 160 L 165 195 Q 145 215 145 240 V 275"
+                        fill="none"
+                        stroke="#aeb8d1"
+                        strokeWidth="3"
+                        strokeDasharray="2 9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* 5. Grey solid curved road */}
+                      <path
+                        d="M 182 132 L 230 180 Q 240 190 240 205 V 275"
+                        fill="none"
+                        stroke="#b7bfd4"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* Top-right decorative dots */}
+                      {Array.from({ length: 4 }).map((_, row) =>
+                        Array.from({ length: 7 }).map((_, col) => (
+                          <circle
+                            key={`top-${row}-${col}`}
+                            cx={243 + col * 14}
+                            cy={7 + row * 14}
+                            r="1.8"
+                            fill="#d7bd4e"
+                            opacity="0.65"
+                          />
+                        ))
+                      )}
+
+                      {/* Bottom-left decorative dots */}
+                      {Array.from({ length: 3 }).map((_, row) =>
+                        Array.from({ length: 7 }).map((_, col) => (
+                          <circle
+                            key={`bottom-${row}-${col}`}
+                            cx={28 + col * 14}
+                            cy={195 + row * 14}
+                            r="1.8"
+                            fill="#d7bd4e"
+                            opacity="0.5"
+                          />
+                        ))
+                      )}
+
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Right Feature Cards */}
+                <div className="about-why-grid">
+
+                  {whyItems.length > 0 ? (
+                    whyItems.map((item, index) => {
+                      const FeatureIcon =
+                        whyFeatureIcons[index % whyFeatureIcons.length];
+
+                      return (
+                        <motion.div
+                          className="about-why-card"
+                          key={`${item}-${index}`}
+                          initial={{ opacity: 0, y: 15 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: 0.35,
+                            delay: index * 0.05,
+                          }}
+                        >
+                          <div className="about-why-icon">
+                            <FeatureIcon size={48} strokeWidth={2} />
+                          </div>
+
+                          <h3>{item}</h3>
+                        </motion.div>
+                      );
+                    })
+                  ) : (
+                    <div className="about-why-copy about-why-fallback">
+                      <div
+                        className="about-rich"
+                        dangerouslySetInnerHTML={{
+                          __html: whySection.body || "",
+                        }}
+                      />
+                    </div>
+                  )}
+
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+
+          {(visionSection || commitmentSection) && (
+            <motion.div
+              className="about-vc-grid"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+            >
+              {visionSection && (
+                <article className="about-vc-card">
+                  <span className="about-kicker light">Vision</span>
+                  <h3>{visionSection.title}</h3>
+                  <div
+                    className="about-rich"
+                    dangerouslySetInnerHTML={{ __html: visionBodyOnly || visionSection.body }}
+                  />
+                </article>
+              )}
+              {commitmentSection && (
+                <article className="about-vc-card accent">
+                  <span className="about-kicker light">Commitment</span>
+                  <h3>{commitmentSection.title}</h3>
+                  <div
+                    className="about-rich"
+                    dangerouslySetInnerHTML={{
+                      __html: commitmentBodyOnly || commitmentSection.body,
+                    }}
+                  />
+                </article>
+              )}
+            </motion.div>
+          )}
+
+          {commitmentClosings.length > 0 && (
+            <motion.div
+              className="about-close-panel"
+              style={{ textAlign: 'center' }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+            >
+              {commitmentClosings.map((block) => (
+                <div className="about-close-item" key={block.title}>
+                  <h3>{block.title}</h3>
+                  {block.body && (
+                    <div
+                      className="about-rich"
+                      dangerouslySetInnerHTML={{ __html: block.body }}
+                    />
+                  )}
+                </div>
+              ))}
+
+              {contactus && (
+                <motion.div
+                  className="d-flex flex-wrap gap-3 align-items-center justify-content-center text-center w-100"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <motion.a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={contactus.userAppLink}
+                    className="btn btn-lg px-5 py-3 d-inline-flex align-items-center  gap-2"
+                    style={{
+                      backgroundColor: colors.secondary.main,
+                      color: colors.text.inverse,
+                      border: 'none',
+                      borderRadius: borderRadius.xl,
+                      fontWeight: 600,
+                      boxShadow: shadows.lg,
+                      transition: 'all 0.3s ease',
+                    }}
+                    whileHover={{ scale: 1.05, boxShadow: shadows.xl }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Icon name="user-group" size={20} color={colors.text.inverse} />
+                    User App
+                  </motion.a>
+
+                  <motion.a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={contactus.driverAppLink}
+                    className="btn btn-lg px-5 py-3 d-inline-flex align-items-center gap-2"
+                    style={{
+                      backgroundColor: colors.secondary.main,
+                      color: colors.text.inverse,
+                      border: `2px solid ${colors.secondary.gold}`,
+                      borderRadius: borderRadius.xl,
+                      fontWeight: 600,
+                      transition: 'all 0.3s ease',
+                    }}
+                    whileHover={{
+                      scale: 1.05,
+                      // backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Icon name="car" size={20} />
+                    Driver App
+                  </motion.a>
+                </motion.div>
+              )}
+            </motion.div>
+          )}
         </div>
       </section>
     </div>

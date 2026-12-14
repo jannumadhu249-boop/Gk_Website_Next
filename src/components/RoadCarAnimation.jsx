@@ -1,8 +1,9 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
-function YellowCabSvg({ width = 72, height = 34, showLabel = true }) {
+function YellowCabSvg({ width = 88, height = 41, showLabel = true, moving = true, }) {
   return (
     <svg
       width={width}
@@ -54,10 +55,54 @@ function YellowCabSvg({ width = 72, height = 34, showLabel = true }) {
       )}
 
       {/* Wheels */}
-      <circle cx="24" cy="31.8" r="5.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.6" />
+      {/* <circle cx="24" cy="31.8" r="5.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.6" />
       <circle cx="24" cy="31.8" r="2.2" fill="#94A3B8" />
       <circle cx="67" cy="31.8" r="5.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.6" />
-      <circle cx="67" cy="31.8" r="2.2" fill="#94A3B8" />
+      <circle cx="67" cy="31.8" r="2.2" fill="#94A3B8" /> */}
+
+      {/* Wheels */}
+      <g
+        className="cab-wheel"
+        style={{
+          transformBox: 'view-box',
+          transformOrigin: '24px 31.8px',
+          animation: moving
+            ? 'cabWheelSpin 0.35s linear infinite'
+            : 'none',
+        }}
+      >
+        <circle
+          cx="24"
+          cy="31.8"
+          r="5.5"
+          fill="#0F172A"
+          stroke="#E2E8F0"
+          strokeWidth="1.6"
+        />
+        <circle cx="24" cy="31.8" r="2.2" fill="#94A3B8" />
+      </g>
+
+      <g
+        className="cab-wheel"
+        style={{
+          transformBox: 'view-box',
+          transformOrigin: '67px 31.8px',
+          animation: moving
+            ? 'cabWheelSpin 0.35s linear infinite'
+            : 'none',
+        }}
+      >
+        <circle
+          cx="67"
+          cy="31.8"
+          r="5.5"
+          fill="#0F172A"
+          stroke="#E2E8F0"
+          strokeWidth="1.6"
+        />
+        <circle cx="67" cy="31.8" r="2.2" fill="#94A3B8" />
+      </g>
+
 
       <defs>
         <linearGradient id="headlightBeamGrad" x1="85" y1="24" x2="108" y2="24" gradientUnits="userSpaceOnUse">
@@ -76,8 +121,8 @@ export function HeroRoadAnimation() {
   return (
     <div
       className="position-absolute w-100 overflow-hidden"
-      style={{ 
-        height: '30%', 
+      style={{
+        height: '30%',
         minHeight: '200px',
         bottom: 0,
         left: 0,
@@ -160,7 +205,7 @@ export function HeroRoadAnimation() {
           ease: 'linear',
         }}
       >
-        <div
+        {/* <div
           style={{
             width: '105px',
             height: '6px',
@@ -170,7 +215,7 @@ export function HeroRoadAnimation() {
             marginTop: '18px',
             filter: 'blur(0.5px)',
           }}
-        />
+        /> */}
         <YellowCabSvg width={98} height={46} />
       </motion.div>
     </div>
@@ -182,17 +227,166 @@ export function HeroRoadAnimation() {
  * progress: accepts Framer Motion scroll progress (0..1) or percentage (0..100)
  */
 
+// export function CurvedRoadAnimation({ progress = 0 }) {
+
+//   const pathRef = useRef(null);
+//   const [carPosition, setCarPosition] = useState({
+//     x: 30,
+//     y: 120,
+//     angle: -25,
+//   });
+//   const normalizedProgress = Math.max(
+//     0,
+//     Math.min(1, Number(progress) / 100)
+//   );
+
+//   const t = normalizedProgress;
+//   const leftPercent = 4 + t * 82;
+//   const topPx = 56 - Math.sin(t * Math.PI * 1.5) * 22 - t * 18;
+//   const rotateDeg = -6 + Math.cos(t * Math.PI * 1.5) * 8;
+
+//   return (
+//     <div
+//       className="w-100 overflow-hidden"
+//       style={{
+//         height: '35vh',
+//         minHeight: '200px',
+//         maxHeight: '350px',
+//         // bottom: 0,
+//         // left: 0,
+//         // right: 0,
+//         // zIndex: 1,
+//         pointerEvents: 'none',
+//         position: 'relative',
+//       }}
+//       aria-hidden="true"
+//     >
+//       <div
+//         style={{
+//           position: 'absolute',
+//           bottom: '40%',
+//           left: '50%',
+//           transform: 'translateX(-50%)',
+//           width: '75%',
+//           height: '30%',
+//           minHeight: '100px',
+//         }}
+//       >
+//         <svg
+//           viewBox="0 0 1200 150"
+//           preserveAspectRatio="none"
+//           style={{
+//             width: '100%',
+//             height: '100%',
+//             display: 'block',
+//           }}
+//         >
+//           {/* <path
+//             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
+//             fill="none"
+//             stroke="rgba(10, 18, 40, 0.65)"
+//             strokeWidth="28"
+//             strokeLinecap="round"
+//           /> */}
+
+//           <path
+//             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
+//             fill="none"
+//             stroke="rgba(255, 215, 0, 0.75)"
+//             strokeWidth="9"
+//             // strokeDasharray="12 16"
+//             strokeLinecap="round"
+//           />
+//         </svg>
+
+//         <motion.div
+//           style={{
+//             position: 'absolute',
+//             display: 'flex',
+//             alignItems: 'center',
+//             left: 0,
+//             top: 0,
+//             zIndex: 10,
+//           }}
+//           animate={{
+//             left: `${leftPercent}%`,
+//             top: `${topPx}%`,
+//             rotate: rotateDeg,
+//           }}
+//           transition={{
+//             duration: 0.12,
+//             ease: 'linear',
+//           }}
+//         >
+//           <div
+//             style={{
+//               width: '72px',
+//               height: '5px',
+//               borderRadius: '999px',
+//               background:
+//                 'linear-gradient(90deg, transparent 0%, #FFD700 100%)',
+//               marginRight: '-8px',
+//               marginTop: '14px',
+//             }}
+//           />
+
+//           <YellowCabSvg width={88} height={41} />
+//         </motion.div>
+//       </div>
+//     </div>
+//   );
+// }
+
+
 export function CurvedRoadAnimation({ progress = 0 }) {
+  const pathRef = useRef(null);
+
+  const [carPosition, setCarPosition] = useState({
+    x: 30,
+    y: 120,
+    angle: -25,
+  });
+
   const normalizedProgress = Math.max(
     0,
     Math.min(1, Number(progress) / 100)
   );
 
-  const t = normalizedProgress;
+  useEffect(() => {
+    const path = pathRef.current;
+    if (!path) return;
 
-  const leftPercent = 4 + t * 82;
-  const topPx = 56 - Math.sin(t * Math.PI * 1.5) * 22 - t * 18;
-  const rotateDeg = -6 + Math.cos(t * Math.PI * 1.5) * 8;
+    const totalLength = path.getTotalLength();
+
+    // Actual position on the road
+    const currentLength = normalizedProgress * totalLength;
+
+    const point = path.getPointAtLength(currentLength);
+
+    // Get nearby points to calculate actual road direction
+    const sampleDistance = 3;
+
+    const previousPoint = path.getPointAtLength(
+      Math.max(0, currentLength - sampleDistance)
+    );
+
+    const nextPoint = path.getPointAtLength(
+      Math.min(totalLength, currentLength + sampleDistance)
+    );
+
+    // Calculate road tangent angle
+    const angle =
+      Math.atan2(
+        nextPoint.y - previousPoint.y,
+        nextPoint.x - previousPoint.x
+      ) * (180 / Math.PI);
+
+    setCarPosition({
+      x: point.x,
+      y: point.y,
+      angle,
+    });
+  }, [normalizedProgress]);
 
   return (
     <div
@@ -201,16 +395,13 @@ export function CurvedRoadAnimation({ progress = 0 }) {
         height: '35vh',
         minHeight: '200px',
         maxHeight: '350px',
-        // bottom: 0,
-        // left: 0,
-        // right: 0,
-        // zIndex: 1,
         pointerEvents: 'none',
         position: 'relative',
       }}
       aria-hidden="true"
     >
       <div
+        className="curved-road-container"
         style={{
           position: 'absolute',
           bottom: '40%',
@@ -228,63 +419,76 @@ export function CurvedRoadAnimation({ progress = 0 }) {
             width: '100%',
             height: '100%',
             display: 'block',
+            overflow: 'visible',
           }}
         >
-          {/* <path
-            d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
-            fill="none"
-            stroke="rgba(10, 18, 40, 0.65)"
-            strokeWidth="28"
-            strokeLinecap="round"
-          /> */}
-
           <path
+            ref={pathRef}
             d="M 30 120 C 180 15, 350 25, 520 80 S 850 140, 1000 30"
             fill="none"
             stroke="rgba(255, 215, 0, 0.75)"
             strokeWidth="9"
-            // strokeDasharray="12 16"
             strokeLinecap="round"
           />
         </svg>
 
-        <motion.div
+
+        {/* Car follows the actual road */}
+        <div
           style={{
             position: 'absolute',
-            display: 'flex',
-            alignItems: 'center',
-            left: 0,
-            top: 0,
+            width: '88px',
+            height: '41px',
+            left: `${(carPosition.x / 1200) * 100}%`,
+            top: `${(carPosition.y / 150) * 100}%`,
+            transform: 'translate(-47.4%, -77.56%)',
             zIndex: 10,
           }}
-          animate={{
-            left: `${leftPercent}%`,
-            top: `${topPx}%`,
-            rotate: rotateDeg,
-          }}
-          transition={{
-            duration: 0.12,
-            ease: 'linear',
-          }}
         >
-          <div
-            style={{
-              width: '72px',
-              height: '5px',
-              borderRadius: '999px',
-              background:
-                'linear-gradient(90deg, transparent 0%, #FFD700 100%)',
-              marginRight: '-8px',
-              marginTop: '14px',
+          <motion.div
+            animate={{
+              rotate: carPosition.angle,
             }}
-          />
+            transition={{
+              rotate: {
+                duration: 0.12,
+                ease: 'linear',
+              },
+            }}
+            style={{
+              width: '100%',
+              height: '100%',
+              transformOrigin: '47.4% 77.56%',
+              position: 'relative',
+            }}
+          >
+            {/* Car motion trail */}
+            {/* <div
+              style={{
+                position: 'absolute',
+                width: '65px',
+                height: '4px',
+                left: '-65px',
+                top: '30px',
+                borderRadius: '50px',
+                background:
+                  'linear-gradient(90deg, transparent, #FFD700)',
+              }}
+            /> */}
 
-          <YellowCabSvg width={88} height={41} />
-        </motion.div>
+            <YellowCabSvg
+              width={88}
+              height={41}
+              moving={normalizedProgress < 1}
+            />
+          </motion.div>
+        </div>
+
       </div>
     </div>
   );
 }
+
 
 
 /**
@@ -320,8 +524,8 @@ export function CardRoadTrack() {
         }}
       />
       <div className="card-road-car">
-        <div className="card-road-trail" />
-        <YellowCabSvg width={46} height={21} showLabel={false} />
+        {/* <div className="card-road-trail" /> */}
+        <YellowCabSvg width={76} height={28} showLabel={true} moving={true} />
       </div>
     </div>
   );

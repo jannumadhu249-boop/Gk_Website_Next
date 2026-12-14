@@ -62,22 +62,6 @@ function Navbar() {
 
   return (
     <>
-      {/* <motion.header
-        className="modern-navbar"
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: zIndex.sticky,
-          backgroundColor: scrolled ? 'rgba(11, 21, 48, 0.95)' : '#0b1530',
-          backdropFilter: scrolled ? 'blur(10px)' : 'none',
-          boxShadow: scrolled ? '0 4px 20px rgba(0, 0, 0, 0.3)' : 'none',
-          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-          borderBottom: scrolled ? '1px solid rgba(255, 194, 14, 0.1)' : 'none',
-        }}
-      > */}
       <motion.header
         className="modern-navbar"
         initial={{ y: -100 }}
@@ -95,32 +79,9 @@ function Navbar() {
           borderBottom: '1px solid rgba(255, 194, 14, 0.08)',
         }}
       >
-        <div className="container-fluid">
-          {/* <nav
-            className="navbar-modern"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: scrolled ? '6px 0' : '8px 0',
-              gap: spacing[3],
-              transition: 'padding 0.3s ease',
-            }}
-          > */}
+        <div className="container">
           <nav
             className="navbar w-100"
-            // style={{
-            //   backgroundColor: scrolled
-            //     ? 'rgba(11, 21, 48, 0.95)'
-            //     : '#0e1935',
-            //   backdropFilter: scrolled ? 'blur(12px)' : 'none',
-            //   WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
-            //   transition: 'background-color 0.3s ease, backdrop-filter 0.3s ease',
-            //   boxShadow: scrolled
-            //     ? '0 4px 20px rgba(0,0,0,0.15)'
-            //     : 'none',
-            //   zIndex: 1050,
-            // }}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -188,9 +149,10 @@ function Navbar() {
                 {[
                   { path: '/', label: 'Home' },
                   { path: '/about', label: 'About Us' },
-                  { path: '/contact', label: 'Contact Us' },
                   { path: '/safety', label: 'Safety' },
+                  { path: '/travel-with-us', label: 'Travel With Us' },
                   { path: '/media', label: 'Media' },
+                  { path: '/contact', label: 'Contact Us' },
                 ].map((item) => (
                   <motion.li
                     key={item.path}
@@ -308,33 +270,27 @@ function Navbar() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '40px',
-                  height: '40px',
                   padding: 0,
-                  backgroundColor: colors.accent.gold,
-                  color: colors.primary.main,
-                  borderRadius: borderRadius.lg,
+                  backgroundColor: 'transparent',
+                  borderRadius: borderRadius.md,
                   textDecoration: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                  boxShadow: shadows.base,
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = colors.accent.amber;
-                  e.currentTarget.style.boxShadow = shadows.accent;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = colors.accent.gold;
-                  e.currentTarget.style.boxShadow = shadows.base;
+                  boxShadow: 'none',
+                  lineHeight: 0,
                 }}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.998.61-1.34z" fill="#00D2FF" />
-                  <path d="M17.213 8.58l-3.42 3.42 3.42 3.42 3.868-2.203c.72-.41.72-1.424 0-1.834L17.213 8.58z" fill="#FFCE00" />
-                  <path d="M13.793 12L3.61 22.186c.385.344.95.443 1.464.15l12.139-6.916L13.793 12z" fill="#FF3A44" />
-                  <path d="M13.793 12l3.42-3.42L5.074 1.664c-.514-.293-1.08-.194-1.464.15L13.793 12z" fill="#00F076" />
-                </svg>
+                <img
+                  src="/assets/images/Playstore-mb.jpg"
+                  alt="Get it on Google Play"
+                  style={{
+                    display: 'block',
+                    height: '38px',
+                    width: 'auto',
+                    objectFit: 'contain',
+                    borderRadius: '6px',
+                  }}
+                />
               </motion.a>
 
               {/* Mobile Menu Toggle */}
@@ -466,9 +422,10 @@ function Navbar() {
                   {[
                     { path: '/', label: 'Home' },
                     { path: '/about', label: 'About Us' },
-                    { path: '/contact', label: 'Contact Us' },
                     { path: '/safety', label: 'Safety' },
+                    { path: '/travel-with-us', label: 'Travel With Us' },
                     { path: '/media', label: 'Media' },
+                    { path: '/contact', label: 'Contact Us' },
                   ].map((item) => (
                     <motion.li
                       key={item.path}
@@ -579,20 +536,19 @@ function Navbar() {
             min-width: 44px;
             justify-content: center;
           }
-          .btn-get-app-modern {
-            padding: ${spacing[2.5]} ${spacing[4]} !important;
-            font-size: ${typography.fontSize.xs} !important;
+          .btn-get-app-modern img {
+              height: 34px !important;
+            }
           }
-        }
 
-        @media (max-width: 480px) {
-          .navbar-actions {
-            gap: ${spacing[2]} !important;
+          @media (max-width: 480px) {
+            .navbar-actions {
+              gap: ${spacing[2]} !important;
+            }
+            .btn-get-app-modern img {
+              height: 30px !important;
+            }
           }
-          .btn-get-app-modern {
-            padding: ${spacing[2]} ${spacing[3]} !important;
-          }
-        }
 
         /* Smooth scrollbar for mobile menu */
         .mobile-menu-panel {

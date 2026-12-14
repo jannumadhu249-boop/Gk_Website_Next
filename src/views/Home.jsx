@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import Icon from '../components/Icon';
@@ -29,10 +29,16 @@ function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isContentLong, setIsContentLong] = useState(false);
   const [servicesHovered, setServicesHovered] = useState(false);
+  const [showUserAppStores, setShowUserAppStores] = useState(false);
   const journeyRef = useRef(null);
   const contentRef = useRef(null);
   const featureSectionRef = useRef(null);
   const imageBaseUrl = API_ENDPOINTS.ImageUrl;
+
+  // Initialize useScroll without target to avoid hydration issues
+  const { scrollYProgress } = useScroll();
+
+  // Remove the useLayoutEffect for scrollYProgress since we're using manual scroll tracking
 
   const handleViewMoreCities = async () => {
     if (loadingCities || !homeData?.cityPagination?.hasMore) return;
@@ -283,6 +289,10 @@ function Home() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
+                  style={{ 
+                    zIndex: heroExpanded ? 10 : 'auto',
+                    position: 'relative'
+                  }}
                 >
                   <div
                     style={{
@@ -292,6 +302,12 @@ function Home() {
                       maxHeight: heroExpanded ? 'none' : '84px',
                       overflow: heroExpanded ? 'visible' : 'hidden',
                       position: 'relative',
+                      backgroundColor: heroExpanded ? 'rgba(11, 21, 48, 0.85)' : 'transparent',
+                      padding: heroExpanded ? '1rem' : '0',
+                      borderRadius: heroExpanded ? '12px' : '0',
+                      backdropFilter: heroExpanded ? 'blur(10px)' : 'none',
+                      border: heroExpanded ? '1px solid rgba(255, 215, 0, 0.2)' : 'none',
+                      transition: 'all 0.3s ease',
                     }}
                     dangerouslySetInnerHTML={{ __html: homepage.mainDecription }}
                   />
@@ -313,7 +329,7 @@ function Home() {
                     onClick={() => setHeroExpanded((prev) => !prev)}
                     className="btn btn-sm mt-2 px-3 py-1 position-relative"
                     style={{
-                      zIndex: 5,
+                      zIndex: 15,
                       backgroundColor: 'rgba(255, 215, 0, 0.16)',
                       color: colors.accent.gold,
                       border: `1px solid rgba(255, 215, 0, 0.5)`,
@@ -333,11 +349,10 @@ function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >
-                  {/* User App */}
-                  <motion.a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={contactus.userAppLink}
+                  {/* User App — opens Android / iOS chooser */}
+                  <motion.button
+                    type="button"
+                    onClick={() => setShowUserAppStores(true)}
                     className="btn d-inline-flex align-items-center justify-content-center"
                     style={{
                       width: '170px',
@@ -351,13 +366,14 @@ function Home() {
                       fontWeight: 600,
                       whiteSpace: 'nowrap',
                       boxShadow: shadows.md,
-                      transition: 'all 0.3s ease'
+                      transition: 'all 0.3s ease',
+                      cursor: 'pointer',
                     }}
                     whileHover={{ scale: 1.04, boxShadow: shadows.xl }}
                     whileTap={{ scale: 0.96 }}
                   >
                     User App
-                  </motion.a>
+                  </motion.button>
 
                   {/* Driver App */}
                   <motion.a
@@ -577,21 +593,24 @@ function Home() {
                   <p className="mb-3" style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.95rem', lineHeight: 1.6 }}>
                     Book bikes, autos and cabs, track your driver live and pay your way.
                   </p>
-                  <a
-                    href={contactus.userAppLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowUserAppStores(true);
+                    }}
                     className="btn btn-sm px-3 py-2"
                     style={{
                       backgroundColor: colors.accent.gold,
                       color: '#0f172a',
                       fontWeight: 700,
                       borderRadius: '999px',
+                      cursor: 'pointer',
+                      border: 'none',
                     }}
                   >
                     Download User App →
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -709,7 +728,7 @@ function Home() {
 
         <div className="container position-relative" style={{ zIndex: 2 }}>
           {homepage.section && homepage.section.length > 0 && (() => {
-            const activeIdx = showcaseProgress >= 50 && homepage.section.length > 1 ? 1 : 0;
+            const activeIdx = showcaseProgress >= 60 && homepage.section.length > 1 ? 1 : 0;
             const sec = homepage.section[activeIdx];
             return (
               <AnimatePresence mode="wait">
@@ -845,126 +864,113 @@ function Home() {
             </p>
           </motion.div>
 
-          {/* Services Cards */}
-          <div
-            onMouseEnter={() => setServicesHovered(true)}
-            onMouseLeave={() => setServicesHovered(false)}
-          >
+          {/* Services Cards - Horizontal Auto Scroll */}
+          <div className="services-slider-wrapper">
             <motion.div
-              className="row g-3 justify-content-center"
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={staggerContainer}
+              className="services-slider-track"
+              animate={{
+                x: ['0%', '-50%'],
+              }}
+              transition={{
+                x: {
+                  repeat: Infinity,
+                  repeatType: 'reverse',
+                  duration: 25,
+                  ease: 'linear',
+                },
+              }}
+            // whileHover={{ animationPlayState: 'paused' }}
             >
+              {[...servicecategorys, ...servicecategorys].map(
+                (service, i) => {
+                  const serviceGradients = [
+                    'linear-gradient(180deg, #f5a000 0%, #1a1a2e 70%)',
+                    'linear-gradient(180deg, #2563eb 0%, #1e3a8a 70%)',
+                    'linear-gradient(135deg, #9333ea 0%, #f59e0b 70%)',
+                    'linear-gradient(145deg, #1e3a6e 0%, #0f1d3b 100%)',
+                  ];
 
-              {servicecategorys.slice(0, 3).map((service, i) => {
+                  const serviceEmojis = ['🚕', '🔄', '⏱️', '🚗'];
 
-                // Gradient colors for top icon area only
-                const serviceGradients = [
-                  'linear-gradient(180deg, #f5a000 0%, #1a1a2e 70%)',
-                  'linear-gradient(180deg, #2563eb 0%, #1e3a8a 70%)',
-                  'linear-gradient(135deg, #9333ea 0%, #f59e0b 70%)',
-                  'linear-gradient(145deg, rgba(30, 58, 110, 0.72) 0%, rgba(15, 29, 59, 0.92) 100%)',
-                ];
-
-                const serviceEmojis = ['🚕', '🔄', '⏱️', '🚗'];
-
-                return (
-                  <motion.div
-                    key={service._id || i}
-                    className="col-lg-4 col-md-6"
-                    variants={staggerItem}
-                  >
-                    <motion.div
-                      className="service-card h-100"
-                      style={{
-                        backgroundColor: '#0f172a',
-                        borderRadius: '24px',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        transition: 'all 0.3s ease',
-                        cursor: 'pointer',
-                      }}
-                      whileHover={{
-                        y: -6,
-                        boxShadow: '0 24px 48px rgba(255, 215, 0, 0.2)',
-                        borderColor: colors.accent.gold,
-                      }}
+                  return (
+                    <div
+                      className="services-slider-item"
+                      key={`${service._id || i}-${i}`}
                     >
-
-                      {/* TOP GRADIENT ICON AREA */}
-                      <div
-                        className="service-card-image"
-                        style={{
-                          width: '100%',
-                          height: '160px',
-                          background: serviceGradients[i] || serviceGradients[3],
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          overflow: 'hidden',
-                          position: 'relative',
+                      <motion.div
+                        className="service-card h-100"
+                        whileHover={{
+                          y: -8,
+                          boxShadow: '0 24px 48px rgba(255, 215, 0, 0.2)',
+                          borderColor: colors.accent.gold,
                         }}
-                      >
-                        <motion.div
-                          style={{
-                            fontSize: '5.5rem',
-                            lineHeight: 1,
-                            filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.3))',
-                          }}
-                          whileHover={{
-                            scale: 1.15,
-                            rotate: 6,
-                          }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          {serviceEmojis[i] || '🚗'}
-                        </motion.div>
-                      </div>
-
-                      {/* BOTTOM DARK CONTENT AREA */}
-                      <div
-                        className="service-card-content d-flex flex-column flex-grow-1"
                         style={{
                           backgroundColor: '#0f172a',
-                          color: '#fff',
-                          textAlign: 'left',
-                          alignItems: 'flex-start',
-                          padding: '2rem 2rem',
-                          flex: 1
+                          borderRadius: '24px',
+                          border: '1px solid rgba(255,255,255,0.08)',
+                          overflow: 'hidden',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          height: '100%',
+                          cursor: 'pointer',
                         }}
                       >
-                        <h5
-                          className="fw-bold mb-3 text-start"
-                          style={{ 
-                            color: '#fff', 
-                            width: '100%',
-                            fontSize: '1.4rem'
-                          }}
-                        >
-                          {service.name}
-                        </h5>
-
+                        {/* Icon Area */}
                         <div
-                          className="text-start mb-4 flex-grow-1"
                           style={{
-                            color: '#cbd5e1',
-                            width: '100%',
-                            fontSize: '1rem',
-                            lineHeight: '1.7'
+                            height: '160px',
+                            minHeight: '160px',
+                            background: serviceGradients[i % 4],
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
                           }}
-                          dangerouslySetInnerHTML={{
-                            __html: service.description || ''
-                          }}
-                        />
-
-                        <motion.div
-                          whileHover={{ scale: 1.05, y: -2 }}
-                          style={{ width: '100%' }}
                         >
+                          <motion.div
+                            style={{
+                              fontSize: '5.5rem',
+                              lineHeight: 1,
+                              filter:
+                                'drop-shadow(0 8px 16px rgba(0,0,0,0.3))',
+                            }}
+                            whileHover={{ scale: 1.15, rotate: 6 }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            {serviceEmojis[i % 4]}
+                          </motion.div>
+                        </div>
+
+                        {/* Content Area */}
+                        <div
+                          className="d-flex flex-column flex-grow-1 service-card-body"
+                          style={{
+                            backgroundColor: '#0f172a',
+                            color: '#fff',
+                            padding: '1.25rem 1.25rem 1.5rem',
+                          }}
+                        >
+                          <h5
+                            className="fw-bold mb-3"
+                            style={{
+                              color: '#fff',
+                              fontSize: '1.4rem',
+                            }}
+                          >
+                            {service.name}
+                          </h5>
+
+                          <div
+                            className="mb-4 flex-grow-1"
+                            style={{
+                              color: '#cbd5e1',
+                              fontSize: '1rem',
+                              lineHeight: '1.7',
+                            }}
+                            dangerouslySetInnerHTML={{
+                              __html: service.description || '',
+                            }}
+                          />
+
                           <Link
                             href="/contact"
                             className="btn mt-auto align-self-start"
@@ -975,139 +981,19 @@ function Home() {
                               borderRadius: '12px',
                               padding: '12px 28px',
                               fontSize: '0.95rem',
-                              display: 'inline-block'
                             }}
                           >
                             Book {service.name}
                           </Link>
-                        </motion.div>
-                      </div>
-                    </motion.div>
-                  </motion.div>
-                );
-              })}
-
-              {/* 4th Card - Revealed on Hover */}
-              <AnimatePresence>
-                {servicesHovered && servicecategorys[3] && (
-                  <motion.div
-                    className="col-lg-4 col-md-6"
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 50 }}
-                    transition={{ duration: 0.4, ease: 'easeOut' }}
-                  >
-                    <motion.div
-                      className="service-card h-100"
-                      style={{
-                        backgroundColor: '#0f172a',
-                        borderRadius: '24px',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        transition: 'all 0.3s ease',
-                        cursor: 'pointer',
-                      }}
-                      whileHover={{
-                        y: -6,
-                        boxShadow: '0 24px 48px rgba(255, 215, 0, 0.2)',
-                        borderColor: colors.accent.gold,
-                      }}
-                    >
-                      {/* TOP GRADIENT ICON AREA */}
-                      <div
-                        className="service-card-image"
-                        style={{
-                          width: '100%',
-                          height: '160px',
-                          background: 'linear-gradient(145deg, rgba(30, 58, 110, 0.72) 0%, rgba(15, 29, 59, 0.92) 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          overflow: 'hidden',
-                          position: 'relative',
-                        }}
-                      >
-                        <motion.div
-                          style={{
-                            fontSize: '5.5rem',
-                            lineHeight: 1,
-                            filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.3))',
-                          }}
-                          whileHover={{
-                            scale: 1.15,
-                            rotate: 6,
-                          }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          🚗
-                        </motion.div>
-                      </div>
-
-                      {/* BOTTOM DARK CONTENT AREA */}
-                      <div
-                        className="service-card-content d-flex flex-column flex-grow-1"
-                        style={{
-                          backgroundColor: '#0f172a',
-                          color: '#fff',
-                          textAlign: 'left',
-                          alignItems: 'flex-start',
-                          padding: '2rem 2rem',
-                          flex: 1
-                        }}
-                      >
-                        <h5
-                          className="fw-bold mb-3 text-start"
-                          style={{ 
-                            color: '#fff', 
-                            width: '100%',
-                            fontSize: '1.4rem'
-                          }}
-                        >
-                          {servicecategorys[3].name}
-                        </h5>
-
-                        <div
-                          className="text-start mb-4 flex-grow-1"
-                          style={{
-                            color: '#cbd5e1',
-                            width: '100%',
-                            fontSize: '1rem',
-                            lineHeight: '1.7'
-                          }}
-                          dangerouslySetInnerHTML={{
-                            __html: servicecategorys[3].description || ''
-                          }}
-                        />
-
-                        <motion.div
-                          whileHover={{ scale: 1.05, y: -2 }}
-                          style={{ width: '100%' }}
-                        >
-                          <Link
-                            href="/contact"
-                            className="btn mt-auto align-self-start"
-                            style={{
-                              background: colors.accent.gold,
-                              color: '#0f172a',
-                              fontWeight: 700,
-                              borderRadius: '12px',
-                              padding: '12px 28px',
-                              fontSize: '0.95rem',
-                              display: 'inline-block'
-                            }}
-                          >
-                            Book {servicecategorys[3].name}
-                          </Link>
-                        </motion.div>
-                      </div>
-                    </motion.div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                        </div>
+                      </motion.div>
+                    </div>
+                  );
+                }
+              )}
             </motion.div>
           </div>
+
         </div>
       </section>
 
@@ -2130,6 +2016,144 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* User App store chooser — Android + iOS */}
+      <AnimatePresence>
+        {showUserAppStores && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowUserAppStores(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 9999,
+              backgroundColor: 'rgba(11, 21, 48, 0.72)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.25rem',
+              backdropFilter: 'blur(6px)',
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: '100%',
+                maxWidth: '420px',
+                backgroundColor: '#fff',
+                borderRadius: '24px',
+                padding: '1.75rem 1.5rem 1.5rem',
+                boxShadow: '0 24px 60px rgba(15, 31, 85, 0.35)',
+                position: 'relative',
+              }}
+            >
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={() => setShowUserAppStores(false)}
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '14px',
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  border: 'none',
+                  backgroundColor: 'rgba(15, 31, 85, 0.08)',
+                  color: '#0e1a3d',
+                  fontSize: '1.25rem',
+                  cursor: 'pointer',
+                  lineHeight: 1,
+                }}
+              >
+                ×
+              </button>
+
+              <h3
+                style={{
+                  margin: '0 0 0.35rem',
+                  fontSize: '1.35rem',
+                  fontWeight: 800,
+                  color: '#0e1a3d',
+                  textAlign: 'center',
+                }}
+              >
+                Get the User App
+              </h3>
+              <p
+                style={{
+                  margin: '0 0 1.35rem',
+                  color: '#5a6483',
+                  fontSize: '0.95rem',
+                  textAlign: 'center',
+                }}
+              >
+                Choose your platform to download
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                  alignItems: 'center',
+                }}
+              >
+                <a
+                  href={contactus.userAppLink || 'https://play.google.com/store/apps/details?id=com.gkcabs.user'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShowUserAppStores(false)}
+                  style={{ display: 'block', width: '100%', maxWidth: '240px' }}
+                >
+                  <img
+                    src="/assets/images/Playstore-mb.jpg"
+                    alt="Get it on Google Play"
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      height: 'auto',
+                      borderRadius: '10px',
+                      border: '1px solid #e4e8f2',
+                    }}
+                  />
+                </a>
+
+                <a
+                  href={
+                    contactus.iosAppLink ||
+                    contactus.userIosAppLink ||
+                    contactus.appleAppLink ||
+                    'https://apps.apple.com/in/search?term=#'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShowUserAppStores(false)}
+                  style={{ display: 'block', width: '100%', maxWidth: '240px' }}
+                >
+                  <img
+                    src="/assets/images/ios-playstore.jpg"
+                    alt="Download on the App Store"
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      height: 'auto',
+                      borderRadius: '10px',
+                      border: '1px solid #e4e8f2',
+                    }}
+                  />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
