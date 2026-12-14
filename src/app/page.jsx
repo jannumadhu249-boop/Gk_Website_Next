@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Head from 'next/head';
 
 // Disable SSR for Home component to avoid Framer Motion useScroll hydration issues
 const Home = dynamic(() => import('../views/Home'), {
@@ -35,5 +36,12 @@ const Home = dynamic(() => import('../views/Home'), {
 });
 
 export default function HomePage() {
-  return <Home />;
+  return (
+    <>
+      <Head>
+        <link rel="canonical" href="https://www.gkcabs.com/" />
+      </Head>
+      <Home />
+    </>
+  );
 }

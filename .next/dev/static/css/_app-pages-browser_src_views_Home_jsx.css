@@ -3,6 +3,26 @@
   \*****************************************************************************************************************************************************************************************************************************************************************/
 /* Global styles for Home spotlight & FAQ accordion effects */
 
+/* Hero description text - apply design system colors */
+.hero-description-text {
+  color: #E2E8F0;
+  font-weight: 400;
+}
+
+/* Body text in hero description */
+.hero-description-text p {
+  color: #E2E8F0 !important;
+  font-weight: 400;
+}
+
+/* Important keywords or links - warm yellow */
+.hero-description-text strong,
+.hero-description-text em,
+.hero-description-text b {
+  /* color: #FACC15 !important; */
+  font-weight: 600;
+}
+
 .feature-card:hover .spotlight-overlay {
   opacity: 1 !important;
 }
@@ -98,5 +118,88 @@
 .feature-card:hover .card-road-car {
   opacity: 1;
   animation: cardCarDrive 2s linear infinite;
+}
+
+
+/* App Screenshots Slider */
+.app-screenshots-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding: 15px 0 25px;
+  box-sizing: border-box;
+}
+
+.app-screenshots-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.app-screenshots-swiper .swiper-slide {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  overflow: hidden;
+}
+
+.app-mockup-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Mobile spacing */
+@media (max-width: 768px) {
+  .screenshots-section {
+    overflow: hidden;
+  }
+
+  .app-screenshots-swiper {
+    padding: 10px 0 20px;
+    margin: 0 -15px;
+    width: calc(100% + 30px);
+  }
+
+  .app-screenshots-swiper .swiper-slide {
+    padding: 8px !important;
+    min-width: auto !important;
+  }
+
+  .app-mockup-slide {
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  /* Constrain iPhone mockup on tablet/mobile */
+  .app-screenshots-swiper .swiper-slide img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .screenshots-section {
+    overflow: hidden;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .app-screenshots-swiper {
+    padding: 8px 0 16px;
+    margin: 0 -12px;
+    width: calc(100% + 24px);
+  }
+
+  .app-screenshots-swiper .swiper-slide {
+    padding: 6px !important;
+  }
+
+  .app-screenshots-swiper .swiper-slide img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 

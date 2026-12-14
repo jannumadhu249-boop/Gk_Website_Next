@@ -88,12 +88,14 @@ h2 {
   line-height: 1.2;
   margin-bottom: 0;
   display: inline-block;
+  color: #ffc107;
 }
 
 h3 {
   font-size: calc(18px + 8 * (100vw - 320px) / 1600);
   line-height: 1;
   margin-bottom: 0;
+  color: #ffc107;
 }
 
 h4 {

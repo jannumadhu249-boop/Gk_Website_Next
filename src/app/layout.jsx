@@ -17,6 +17,9 @@ export const metadata = {
     statusBarStyle: 'black',
     title: 'Gk Cabs',
   },
+  alternates: {
+    canonical: 'https://www.gkcabs.com/',
+  },
 };
 
 export const viewport = {

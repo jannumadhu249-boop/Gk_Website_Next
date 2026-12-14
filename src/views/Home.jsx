@@ -9,13 +9,7 @@ import IPhoneMockup from '../components/IPhoneMockup';
 import { HeroRoadAnimation, CurvedRoadAnimation, CardRoadTrack } from '../components/RoadCarAnimation';
 import '../styles/Home.css';
 import { API_ENDPOINTS, getHomeScreenData, getCachedHomeData, getHomeScreenCitiesPage } from '../config/api';
-import {
-  fadeUp,
-  staggerContainer,
-  staggerItem,
-  slideInFromLeft,
-  slideInFromRight
-} from '../utils/animations';
+import { fadeUp, staggerContainer, staggerItem, slideInFromLeft, slideInFromRight } from '../utils/animations';
 import { colors, borderRadius, shadows } from '../styles/designSystem';
 
 function Home() {
@@ -83,6 +77,25 @@ function Home() {
     }
   };
 
+  // Store swiper instances
+  const swiperInstancesRef = useRef({});
+
+  const initializeSwiper = (selector, config) => {
+    if (!window.Swiper) return;
+    
+    const element = document.querySelector(selector);
+    if (!element) return;
+
+    // Destroy existing instance if any
+    if (swiperInstancesRef.current[selector]) {
+      swiperInstancesRef.current[selector].destroy();
+    }
+
+    // Initialize new swiper
+    const swiperInstance = new window.Swiper(selector, config);
+    swiperInstancesRef.current[selector] = swiperInstance;
+  };
+
   useEffect(() => {
     getHomeScreenData()
       .then(json => {
@@ -121,12 +134,8 @@ function Home() {
           lazy: true,
         };
 
-        if (document.querySelector('#heroUserSlider')) {
-          new window.Swiper('#heroUserSlider', heroSwiperConfig);
-        }
-        if (document.querySelector('#heroDriverSlider')) {
-          new window.Swiper('#heroDriverSlider', heroSwiperConfig);
-        }
+        initializeSwiper('#heroUserSlider', heroSwiperConfig);
+        initializeSwiper('#heroDriverSlider', heroSwiperConfig);
 
         // Feature screenshot sliders (Tabs)
         const featSwiperConfig = {
@@ -142,12 +151,8 @@ function Home() {
           },
         };
 
-        if (document.querySelector('#userSlider')) {
-          new window.Swiper('#userSlider', featSwiperConfig);
-        }
-        if (document.querySelector('#driverSlider')) {
-          new window.Swiper('#driverSlider', featSwiperConfig);
-        }
+        initializeSwiper('#userSlider', featSwiperConfig);
+        initializeSwiper('#driverSlider', featSwiperConfig);
       }, 100);
 
       return () => clearTimeout(timer);
@@ -188,6 +193,33 @@ function Home() {
       window.removeEventListener('resize', updateShowcaseProgress);
     };
   }, []);
+
+  // Reinitialize swiper when activeTab changes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const featSwiperConfig = {
+        slidesPerView: 2,
+        spaceBetween: 15,
+        loop: true,
+        autoplay: { delay: 2500, disableOnInteraction: false },
+        lazy: true,
+        breakpoints: {
+          576: { slidesPerView: 3 },
+          991: { slidesPerView: 4 },
+          1200: { slidesPerView: 5 },
+        },
+      };
+
+      // Reinitialize the active tab swiper
+      if (activeTab === 'user') {
+        initializeSwiper('#userSlider', featSwiperConfig);
+      } else if (activeTab === 'driver') {
+        initializeSwiper('#driverSlider', featSwiperConfig);
+      }
+    }, 50);
+
+    return () => clearTimeout(timer);
+  }, [activeTab]);
 
 
   if (!homeData) {
@@ -295,6 +327,7 @@ function Home() {
                   }}
                 >
                   <div
+                    className="hero-description-text"
                     style={{
                       color: 'rgba(255,255,255,0.88)',
                       fontSize: '0.92rem',
@@ -319,7 +352,7 @@ function Home() {
                         left: 0,
                         right: 0,
                         height: '34px',
-                        background: 'linear-gradient(180deg, transparent 0%, rgba(32, 62, 118, 0.95) 100%)',
+                        background: 'linear-gradient(180deg, transparent 0%, transparent 100%)',
                         pointerEvents: 'none',
                       }}
                     />
@@ -1276,12 +1309,12 @@ function Home() {
             transition={{ duration: 0.3 }}
           >
             <div className={`tab-pane ${activeTab === 'user' ? 'd-block' : 'd-none'}`}>
-              <div className="swiper" id="userSlider">
+              <div className="swiper app-screenshots-swiper" id="userSlider">
                 <div className="swiper-wrapper">
                   {homepage.userAppImages?.map((img, i) => (
-                    <div key={i} className="swiper-slide d-flex justify-content-center p-2">
+                    <div key={i} className="swiper-slide d-flex justify-content-center p-3">
                       <motion.div
-                        whileHover={{ scale: 1.04, y: -6 }}
+                        whileHover={{ scale: 1.02, y: -4 }}
                         transition={{ duration: 0.3 }}
                       >
                         <IPhoneMockup width={205} height={410}>
@@ -1300,12 +1333,12 @@ function Home() {
             </div>
 
             <div className={`tab-pane ${activeTab === 'driver' ? 'd-block' : 'd-none'}`}>
-              <div className="swiper" id="driverSlider">
+              <div className="swiper app-screenshots-swiper" id="driverSlider">
                 <div className="swiper-wrapper">
                   {homepage.driverAppImages?.map((img, i) => (
-                    <div key={i} className="swiper-slide d-flex justify-content-center p-2">
+                    <div key={i} className="swiper-slide d-flex justify-content-center p-3">
                       <motion.div
-                        whileHover={{ scale: 1.04, y: -6 }}
+                        whileHover={{ scale: 1.02, y: -4 }}
                         transition={{ duration: 0.3 }}
                       >
                         <IPhoneMockup width={205} height={410}>

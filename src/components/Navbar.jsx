@@ -150,7 +150,7 @@ function Navbar() {
                   { path: '/', label: 'Home' },
                   { path: '/about', label: 'About Us' },
                   { path: '/safety', label: 'Safety' },
-                  { path: '/travel-with-us', label: 'Travel With Us' },
+                  { path: '/travel-with-us', label: 'Drive With Us' },
                   { path: '/media', label: 'Media' },
                   { path: '/contact', label: 'Contact Us' },
                 ].map((item) => (
@@ -257,7 +257,7 @@ function Navbar() {
                   <span className="phone-text">+91 {formattedPhone}</span>
                 </motion.a>
               )}
-              <motion.a
+              {/* <motion.a
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 target="_blank"
@@ -291,7 +291,7 @@ function Navbar() {
                     borderRadius: '6px',
                   }}
                 />
-              </motion.a>
+              </motion.a> */}
 
               {/* Mobile Menu Toggle */}
               <motion.button
@@ -423,7 +423,7 @@ function Navbar() {
                     { path: '/', label: 'Home' },
                     { path: '/about', label: 'About Us' },
                     { path: '/safety', label: 'Safety' },
-                    { path: '/travel-with-us', label: 'Travel With Us' },
+                    { path: '/travel-with-us', label: 'Drive With Us' },
                     { path: '/media', label: 'Media' },
                     { path: '/contact', label: 'Contact Us' },
                   ].map((item) => (

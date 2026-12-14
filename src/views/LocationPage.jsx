@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Head from "next/head";
 import { useParams, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Icon from "../components/Icon";
@@ -28,6 +29,7 @@ function LocationPage({ type: propType, slugOverride }) {
   const [loading, setLoading] = useState(true);
   const [heroExpanded, setHeroExpanded] = useState(false);
   const [showUserAppStores, setShowUserAppStores] = useState(false);
+  const [canonicalUrl, setCanonicalUrl] = useState('');
 
   // Fetch all location page data using only one API
   useEffect(() => {
@@ -76,7 +78,7 @@ function LocationPage({ type: propType, slugOverride }) {
     };
   }, [type, slug, stateLocationId]);
 
-  // Update SEO Meta Details
+  // Update SEO Meta Details and Canonical URL
   useEffect(() => {
     if (location) {
       document.title = location.metaTitle || location.name || "";
@@ -98,8 +100,31 @@ function LocationPage({ type: propType, slugOverride }) {
           location.metaKeyWords || location.name || "",
         );
       }
+
+      // Set canonical URL
+      const baseUrl = "https://www.gkcabs.com";
+      let url = baseUrl;
+
+      if (slug) {
+        // For slug-based pages like /telangana, /hyderabad-cabs, etc.
+        url = `${baseUrl}/${slug}`;
+      } else if (location.slug) {
+        // Fallback to location slug if available
+        url = `${baseUrl}/${location.slug}`;
+      }
+
+      setCanonicalUrl(url);
+
+      // Update or create canonical link tag
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.rel = 'canonical';
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.href = url;
     }
-  }, [location]);
+  }, [location, slug]);
 
   // Initialize Swiper sliders
   useEffect(() => {

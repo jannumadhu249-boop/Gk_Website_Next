@@ -1,6 +1,6 @@
-:HL["/_next/static/css/36e7f1c1136d0a0b.css","style"]
+:HL["/_next/static/css/a59d772cab7b0962.css","style"]
 :HL["/_next/static/css/4bcb4e3b05e56507.css","style"]
-:HL["/_next/static/css/252c86a922dee086.css","style"]
+:HL["/_next/static/css/8a542358c3ad885e.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap","style"]
 :HL["/assets/css/iconsax.css","style",{"type":"text/css"}]
 :HL["/assets/css/vendors/bootstrap.css","style",{"type":"text/css"}]
@@ -9,4 +9,4 @@
 :HL["/assets/css/style.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
-0:{"b":"jQvuInKPeHokQY8QZZhpA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wJTOx--e2frqOs-n1EUzr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
